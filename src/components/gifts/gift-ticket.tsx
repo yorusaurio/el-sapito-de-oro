@@ -1,0 +1,99 @@
+"use client";
+
+import { Gift as GiftIcon, Sparkles, Ticket } from "lucide-react";
+import { useState, useTransition } from "react";
+import { claimGift } from "@/app/actions";
+import type { GiftClaimView, GiftView } from "@/domain/views";
+
+type AvailableGift = Extract<GiftView, { available: true }>;
+
+const kindLabel = { cupon: "Cupón", regalo: "Regalo", experiencia: "Experiencia" } as const;
+const kindIcon = { cupon: Ticket, regalo: GiftIcon, experiencia: Sparkles } as const;
+
+const claimDate = new Intl.DateTimeFormat("es-PE", {
+  day: "numeric",
+  month: "long",
+  timeZone: "America/Lima",
+});
+
+export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string }) {
+  const [claim, setClaim] = useState<GiftClaimView | null>(gift.claim);
+  const [justClaimed, setJustClaimed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+  const Icon = kindIcon[gift.kind];
+
+  const onClaim = () => {
+    setError(null);
+    startTransition(async () => {
+      try {
+        const result = await claimGift(gift.code);
+        if (result.status === "claimed") {
+          setClaim(result.claim);
+          setJustClaimed(result.newlyClaimed);
+        } else {
+          setError("Este regalo no está disponible para reclamar.");
+        }
+      } catch {
+        setError("No pudimos guardar la reclamación. Inténtalo de nuevo.");
+      }
+    });
+  };
+
+  return (
+    <article className="relative mx-auto w-full max-w-md" aria-labelledby={`regalo-${gift.code}`}>
+      <div className="papel relative overflow-hidden rounded-2xl shadow-[0_24px_48px_-28px_rgb(80_1_21/0.85)] ring-1 ring-niebla">
+        <div className="h-1.5 bg-gradient-to-r from-frambuesa via-borgona to-noche" aria-hidden />
+        <div className="px-7 pt-7 pb-6 text-center">
+          <p className="versalitas flex items-center justify-center gap-2 text-frambuesa">
+            <Icon className="size-3.5" aria-hidden />
+            {kindLabel[gift.kind]}
+          </p>
+          <h2 id={`regalo-${gift.code}`} className="mt-3 font-serif text-3xl leading-tight font-medium text-tinta text-balance">
+            {gift.title}
+          </h2>
+          <div className="mt-4 space-y-3 text-[15px] leading-7 text-tinta/80 text-pretty">
+            {gift.description.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          {note ? <p className="mt-4 font-serif text-lg italic text-borgona">{note}</p> : null}
+        </div>
+
+        <div className="relative" aria-hidden>
+          <span className="absolute top-1/2 -left-3 size-6 -translate-y-1/2 rounded-full bg-marfil ring-1 ring-niebla" />
+          <span className="absolute top-1/2 -right-3 size-6 -translate-y-1/2 rounded-full bg-marfil ring-1 ring-niebla" />
+          <div className="mx-6 border-t border-dashed border-niebla" />
+        </div>
+
+        <div className="px-7 pt-6 pb-7 text-center" aria-live="polite">
+          {claim ? (
+            <div className="flex flex-col items-center">
+              <span
+                className={`inline-flex -rotate-3 flex-col items-center rounded-md border-2 border-frambuesa/80 px-5 py-2 text-frambuesa ${justClaimed ? "animate-sello" : ""}`}
+              >
+                <span className="versalitas !tracking-[0.25em]">Reclamado</span>
+                <span className="font-serif text-lg italic">{claimDate.format(new Date(claim.claimedAt))}</span>
+              </span>
+              {gift.redeem ? <p className="mt-5 text-sm leading-6 text-tinta-suave">{gift.redeem}</p> : null}
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={onClaim}
+                disabled={pending}
+                className="inline-flex h-12 w-full max-w-xs items-center justify-center rounded-full bg-borgona px-8 text-[15px] font-medium text-marfil shadow-[0_12px_24px_-14px_rgb(80_1_21/0.9)] transition hover:bg-frambuesa active:scale-[0.98] disabled:opacity-70"
+              >
+                {pending ? "Guardando…" : "Reclamar"}
+              </button>
+              <p className="mt-3 text-xs text-tinta-suave">Solo puede reclamarse una vez.</p>
+            </>
+          )}
+          {error ? <p className="mt-3 text-sm text-frambuesa">{error}</p> : null}
+          {gift.placeholder ? <p className="mt-4 text-xs text-tinta-suave">Regalo provisional de prueba.</p> : null}
+        </div>
+      </div>
+    </article>
+  );
+}

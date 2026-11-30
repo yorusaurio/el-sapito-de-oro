@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta de Sebastián: de frambuesa a borgoña casi negro */
+  --color-frambuesa: #b62347;
+  --color-borgona: #910f2d;
+  --color-vino: #6f0522;
+  --color-vino-oscuro: #6d0620;
+  --color-noche: #500115;
+
+  /* Neutros cálidos de apoyo */
+  --color-marfil: #fff9f5;
+  --color-papel: #fffcfa;
+  --color-niebla: #e8dfe0;
+  --color-tinta: #35151f;
+  --color-tinta-suave: #826d74;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-carta: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-aparecer: aparecer 700ms var(--ease-carta) both;
+  --animate-sello: sello 900ms var(--ease-carta) both;
+  --animate-latido: latido 2.8s ease-in-out 2;
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sello {
+    0% {
+      opacity: 0;
+      transform: scale(0.6) rotate(-12deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.06) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes latido {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(182 35 71 / 0);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgb(182 35 71 / 0.18);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--color-noche);
+  }
+
+  body {
+    background-color: var(--color-marfil);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgb(182 35 71 / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-frambuesa);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .sobre-oscuro :focus-visible {
+    outline-color: var(--color-marfil);
+  }
+}
+
+@layer components {
+  /* Textura sutil de papel (SVG inline, sin descargas extra) */
+  .papel {
+    background-color: var(--color-papel);
+    background-image:
+      radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .21 0 0 0 0 .08 0 0 0 0 .12 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Fondo nocturno borgoña para portadas y sobres */
+  .noche {
+    background-color: var(--color-noche);
+    background-image:
+      radial-gradient(90% 60% at 50% -10%, rgb(145 15 45 / 0.55), transparent 70%),
+      radial-gradient(70% 50% at 50% 110%, rgb(111 5 34 / 0.6), transparent 70%);
+  }
+
+  .versalitas {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .seguro-x {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .seguro-abajo {
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

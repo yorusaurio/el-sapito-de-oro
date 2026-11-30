@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# El sapito de oro
 
-## Getting Started
+Experiencia privada de Adviento (1–29 de diciembre de 2026) para Vivi: un sobre por día, a medianoche en hora de Lima (`America/Lima`).
 
-First, run the development server:
+Regalo de Sebastián. Sin registro tradicional: acceso por enlace privado intercambiado por una cookie de sesión HttpOnly.
+
+Panel de administración en `/admin` (contraseña) para editar sobres, regalos, textos y ver el progreso.
+
+---
+
+## 1. Arquitectura
+
+| Capa | Ubicación | Rol |
+|---|---|---|
+| Presentación | `src/app`, `src/components` | UI de Vivi + panel `/admin` |
+| Dominio | `src/domain` | Desbloqueo, vistas seguras, validación de catálogo |
+| Contenido | Supabase + `src/content` | **Fuente de verdad en DB**; TS = semilla/ejemplos |
+| Infraestructura | `src/lib` | Sesiones (Vivi y admin), Supabase, media firmada |
+
+Principios:
+
+- El catálogo editorial vive en `surprise_definitions`, `gift_definitions` y `site_copy`.
+- Las sorpresas futuras **nunca** se entregan al cliente: el servidor valida la fecha de Lima.
+- No hay cliente Supabase en el navegador ni `NEXT_PUBLIC_` de claves de API.
+- Sesión de Vivi y sesión de admin son cookies distintas e independientes.
+
+---
+
+## 2. Estructura del proyecto
+
+```text
+el-sapito-de-oro/
+├── scripts/                 # enlace, QR, admin:hash
+├── src/
+│   ├── app/
+│   │   ├── admin/           # panel editorial
+│   │   ├── acceso/
+│   │   ├── calendario/
+│   │   ├── sorpresa/[dia]/
+│   │   └── regalo/[codigo]/
+│   ├── components/
+│   ├── content/             # semilla + ejemplos de tipos
+│   ├── domain/
+│   └── lib/
+├── supabase/migrations/
+├── tests/
+├── netlify.toml
+└── .env.example
+```
+
+---
+
+## 3. Instalar y arrancar
+
+```bash
+npm install
+npx supabase start
+cp .env.example .env.local
+```
+
+En `.env.local`, usa las claves de `npx supabase status` y genera la contraseña del admin:
+
+```bash
+npm run admin:hash -- "tu-contraseña"
+# pega ADMIN_PASSWORD_HASH=... en .env.local (formato scrypt:N:r:p:... sin comillas)
+# Reinicia npm run dev después de cambiar el .env.local
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre `http://localhost:3000/admin/login`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 4. Panel de administración
 
-## Learn More
+URL: `/admin` (tras login en `/admin/login`).
 
-To learn more about Next.js, take a look at the following resources:
+| Sección | Qué hace |
+|---|---|
+| Resumen | Contadores y actividad reciente |
+| Sobres | Lista 1–29 y editor (JSON tipado + subida de media) |
+| Regalos | CRUD, códigos QR, estado de reclamación |
+| Progreso | Timeline de aperturas y reclamaciones de Vivi |
+| Acceso | Crear / renovar / revocar el enlace privado |
+| Textos | Bienvenida, calendario y puerta privada |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El contenido del sobre se edita como JSON (ver plantillas en `src/content/surprises/ejemplos.ts`). El `id` del día es inmutable.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Sube fotos/videos/audios desde el editor del día; copia la ruta devuelta al JSON (`path`).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 5. Supabase
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Migraciones:
+
+1. `…_init_sapito.sql` — progreso, sesiones, RLS, bucket.
+2. `…_editorial_catalog.sql` — catálogo editorial + seed de 29 días.
+
+Local: `npx supabase db reset` o `npx supabase migration up`.  
+Remoto: `npx supabase db push` (o SQL Editor).
+
+---
+
+## 6. Variables de entorno
+
+| Variable | Uso |
+|---|---|
+| `SUPABASE_URL` | Proyecto (solo servidor) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Solo servidor |
+| `NEXT_PUBLIC_SITE_URL` | Dominio público (enlaces y QR) |
+| `SUPABASE_MEDIA_BUCKET` | Bucket privado (default `sorpresas`) |
+| `ADMIN_PASSWORD_HASH` | Hash scrypt del panel `/admin` |
+| `SAPITO_PREVIEW_NOW` | Solo local: simular fecha |
+
+---
+
+## 7. Enlace de Vivi y QR
+
+Desde el panel (**Acceso**) o por CLI:
+
+```bash
+npm run enlace -- nuevo
+npm run enlace -- nuevo --renovar
+npm run enlace -- revocar
+npm run qr
+```
+
+---
+
+## 8. Despliegue Netlify
+
+1. Conecta el repo (`netlify.toml` ya configurado).
+2. Configura las variables (incluida `ADMIN_PASSWORD_HASH` de producción).
+3. Aplica ambas migraciones en el Supabase de producción.
+4. Genera el enlace de Vivi y entra a `/admin` con tu contraseña.
+
+---
+
+## 9. Seguridad
+
+- Admin: cookie HttpOnly (`__Host-sapito-admin` en producción), distinta de la de Vivi.
+- RLS deny-by-default en todas las tablas; solo `service_role` desde el servidor.
+- Login admin con retraso fijo ante fallo.
+- No compartas el hash ni la contraseña; renueva con `npm run admin:hash`.
+
+---
+
+## 10. Pruebas
+
+```bash
+npm test
+npm run typecheck
+npm run build
+npm run test:db
+npm run test:integration   # con next dev + .env.local
+```
+
+---
+
+## Scripts
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Desarrollo |
+| `npm run admin:hash -- "…"` | Hash de contraseña admin |
+| `npm run enlace -- nuevo` | Enlace privado de Vivi |
+| `npm run qr` | QR desde `gift_definitions` |
+| `npm test` / `test:db` / `test:integration` | Pruebas |

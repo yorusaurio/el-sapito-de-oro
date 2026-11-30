@@ -32,6 +32,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# netlify
+.netlify
+
+# supabase local
+supabase/.branches
+supabase/.temp
+
+# códigos QR generados (contienen URLs de regalos)
+/qr
 
 # vercel
 .vercel
