@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { markSurpriseOpened } from "@/app/actions";
 import { WaxSeal } from "@/components/ui/wax-seal";
@@ -21,12 +22,15 @@ interface EnvelopeRevealProps {
  * el servidor; al abrirlo se registra la sorpresa como descubierta.
  */
 export function EnvelopeReveal({ day, alreadyOpened, finale, label, children }: EnvelopeRevealProps) {
+  const router = useRouter();
   const [stage, setStage] = useState<Stage>(alreadyOpened ? "open" : "sealed");
   const content = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (alreadyOpened) void markSurpriseOpened(day);
-  }, [alreadyOpened, day]);
+    if (alreadyOpened) {
+      void markSurpriseOpened(day).then(() => router.refresh());
+    }
+  }, [alreadyOpened, day, router]);
 
   useEffect(() => {
     if (stage !== "opening") return;
@@ -55,7 +59,7 @@ export function EnvelopeReveal({ day, alreadyOpened, finale, label, children }: 
         disabled={opening}
         onClick={() => {
           setStage("opening");
-          void markSurpriseOpened(day);
+          void markSurpriseOpened(day).then(() => router.refresh());
         }}
         className="group relative w-[min(86vw,22rem)] [perspective:1200px] focus-visible:outline-offset-8"
         aria-label={`Abrir el sobre del ${label}`}

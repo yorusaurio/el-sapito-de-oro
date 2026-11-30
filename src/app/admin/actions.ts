@@ -60,10 +60,11 @@ export async function saveSurpriseAction(
   if (!existing) return { error: "No existe ese día." };
 
   const type = String(formData.get("type") ?? existing.type) as SurpriseType;
-  const { parseSurpriseContent } = await import("@/lib/admin/surprise-form");
+  const { parseSurpriseContent, parseSurpriseExtras } = await import("@/lib/admin/surprise-form");
   const parsed = parseSurpriseContent(type, formData);
   if (parsed.error) return { error: parsed.error };
 
+  const extras = parseSurpriseExtras(type, formData);
   const surprise = {
     id: existing.id,
     day: existing.day,
@@ -73,6 +74,7 @@ export async function saveSurpriseAction(
     hint: String(formData.get("hint") ?? "").trim() || undefined,
     placeholder: formData.get("placeholder") === "on",
     content: parsed.content,
+    ...(extras.length > 0 ? { extras } : {}),
   } as Surprise;
 
   const result = await saveSurprise(surprise);

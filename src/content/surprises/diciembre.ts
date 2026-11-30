@@ -26,5 +26,17 @@ function pendiente(day: number, letter: string, title: string): Surprise {
         "Sebastián reemplazará este texto provisional con la sorpresa de este día.",
       ],
     },
+    // Día 1: la carta incluye el cupón de gomitas Starburst.
+    ...(day === 1
+      ? {
+          extras: [
+            {
+              kind: "regalo" as const,
+              giftId: "gomitas-starburst",
+              note: "Un dulce para empezar diciembre.",
+            },
+          ],
+        }
+      : {}),
   };
 }

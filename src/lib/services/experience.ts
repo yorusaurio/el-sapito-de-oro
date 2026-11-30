@@ -13,7 +13,8 @@ import {
   weekdayLabel,
   type CalendarPhase,
 } from "@/domain/calendar";
-import { surpriseBlocks } from "@/domain/catalog";
+import { giftIdsInBlocks, surpriseBlocks } from "@/domain/catalog";
+import { isGiftAvailable } from "@/domain/access";
 import {
   giftView,
   mediaPathsInBlocks,
@@ -142,4 +143,32 @@ export async function loadGift(recipient: Recipient, code: string): Promise<Gift
   if (access.status === "not-yet") return { status: "not-yet", date: dayLabel(access.availableFromDay) };
   const view = giftView(access.gift, { now, claims });
   return view.available ? { status: "open", gift: view } : { status: "not-yet", date: view.availableFrom };
+}
+
+export type DiscoveredGift = Extract<GiftView, { available: true }>;
+
+/**
+ * Cupones que Vivi ya encontró: regalos dentro de sobres abiertos,
+ * o reclamados por QR aunque aún no haya abierto el sobre.
+ */
+export async function loadDiscoveredGifts(recipient: Recipient): Promise<DiscoveredGift[]> {
+  const [opened, claims, surprises, gifts] = await Promise.all([
+    listOpenedSurpriseIds(recipient.id),
+    listGiftClaims(recipient.id),
+    loadSurprises(),
+    loadGifts(),
+  ]);
+  const now = currentInstant();
+  const ids = new Set<string>();
+
+  for (const surprise of surprises) {
+    if (!opened.has(surprise.id)) continue;
+    for (const giftId of giftIdsInBlocks(surpriseBlocks(surprise))) ids.add(giftId);
+  }
+  for (const giftId of claims.keys()) ids.add(giftId);
+
+  return gifts
+    .filter((gift) => ids.has(gift.id) && isGiftAvailable(gift, now))
+    .map((gift) => giftView(gift, { now, claims }))
+    .filter((view): view is DiscoveredGift => view.available);
 }

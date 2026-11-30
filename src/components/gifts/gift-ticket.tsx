@@ -1,8 +1,10 @@
 "use client";
 
 import { Gift as GiftIcon, Sparkles, Ticket } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { claimGift } from "@/app/actions";
+import { GiftQr } from "@/components/gifts/gift-qr";
 import type { GiftClaimView, GiftView } from "@/domain/views";
 
 type AvailableGift = Extract<GiftView, { available: true }>;
@@ -17,6 +19,7 @@ const claimDate = new Intl.DateTimeFormat("es-PE", {
 });
 
 export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string }) {
+  const router = useRouter();
   const [claim, setClaim] = useState<GiftClaimView | null>(gift.claim);
   const [justClaimed, setJustClaimed] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -31,6 +34,7 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
         if (result.status === "claimed") {
           setClaim(result.claim);
           setJustClaimed(result.newlyClaimed);
+          router.refresh();
         } else {
           setError("Este regalo no está disponible para reclamar.");
         }
@@ -66,7 +70,7 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
           <div className="mx-6 border-t border-dashed border-niebla" />
         </div>
 
-        <div className="px-7 pt-6 pb-7 text-center" aria-live="polite">
+        <div className="px-7 pt-6 pb-4 text-center" aria-live="polite">
           {claim ? (
             <div className="flex flex-col items-center">
               <span
@@ -92,6 +96,10 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
           )}
           {error ? <p className="mt-3 text-sm text-frambuesa">{error}</p> : null}
           {gift.placeholder ? <p className="mt-4 text-xs text-tinta-suave">Regalo provisional de prueba.</p> : null}
+        </div>
+
+        <div className="border-t border-dashed border-niebla/80 px-7 pt-5 pb-7">
+          <GiftQr url={gift.claimUrl} title={gift.title} />
         </div>
       </div>
     </article>

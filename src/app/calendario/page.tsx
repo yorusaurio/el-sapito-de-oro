@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CalendarGrid } from "@/components/calendar/calendar-grid";
 import { CalendarLiveness } from "@/components/calendar/calendar-liveness";
+import { DiscoveredCouponsBar } from "@/components/gifts/discovered-coupons-bar";
 import { BeetleMark } from "@/components/ui/beetle-mark";
 import { Ornament } from "@/components/ui/ornament";
 import type { SiteCopy } from "@/content/site";
@@ -16,7 +17,8 @@ export const metadata: Metadata = { title: "Calendario · El sapito de oro" };
 export default function CalendarPage() {
   return (
     <main className="papel min-h-dvh">
-      <div className="seguro-x seguro-abajo mx-auto max-w-5xl pt-[max(2.5rem,env(safe-area-inset-top))]">
+      <DiscoveredCouponsBar />
+      <div className="seguro-x seguro-abajo mx-auto max-w-5xl pt-6 sm:pt-10">
         <Suspense fallback={<CalendarSkeleton />}>
           <CalendarShell />
         </Suspense>

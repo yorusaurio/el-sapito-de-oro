@@ -44,6 +44,9 @@ supabase/.temp
 # códigos QR generados (contienen URLs de regalos)
 /qr
 
+# cupones impresos (JPG locales; no van a la web)
+/cupones
+
 # vercel
 .vercel
 

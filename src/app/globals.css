@@ -23,6 +23,9 @@
   --animate-aparecer: aparecer 700ms var(--ease-carta) both;
   --animate-sello: sello 900ms var(--ease-carta) both;
   --animate-latido: latido 2.8s ease-in-out 2;
+  --animate-gift-float: gift-float 3.2s ease-in-out infinite;
+  --animate-nav-drop: nav-drop 780ms var(--ease-carta) both;
+  --animate-gift-spark: gift-spark 900ms var(--ease-carta) both;
 
   @keyframes aparecer {
     from {
@@ -57,6 +60,41 @@
     }
     50% {
       box-shadow: 0 0 0 6px rgb(182 35 71 / 0.18);
+    }
+  }
+
+  @keyframes gift-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes nav-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-110%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes gift-spark {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--spark-x, 40px), var(--spark-y, -48px)) scale(0.2);
     }
   }
 }
@@ -124,6 +162,35 @@
 
   .seguro-abajo {
     padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+
+  .animate-gift-float {
+    animation: var(--animate-gift-float);
+  }
+
+  .animate-nav-drop {
+    animation: var(--animate-nav-drop);
+  }
+
+  .animate-gift-spark {
+    animation: var(--animate-gift-spark);
+  }
+
+  .animate-gift-spark.a {
+    --spark-x: 42px;
+    --spark-y: -52px;
+  }
+
+  .animate-gift-spark.b {
+    --spark-x: -46px;
+    --spark-y: -40px;
+    animation-delay: 80ms;
+  }
+
+  .animate-gift-spark.c {
+    --spark-x: 8px;
+    --spark-y: -68px;
+    animation-delay: 140ms;
   }
 }
 

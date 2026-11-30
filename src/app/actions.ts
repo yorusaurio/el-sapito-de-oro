@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { resolveGiftAccess, resolveSurpriseAccess } from "@/domain/access";
@@ -8,6 +9,17 @@ import { getRecipient, startSession } from "@/lib/auth/session";
 import { loadGifts, loadSurprises } from "@/lib/data/catalog";
 import { claimGiftOnce, markWelcomed, recordSurpriseOpened } from "@/lib/data/progress";
 import { currentInstant } from "@/lib/time";
+
+function revalidateGiftSurfaces(day?: number) {
+  try {
+    revalidatePath("/calendario");
+    revalidatePath("/cupones");
+    revalidatePath("/regalo", "layout");
+    if (typeof day === "number") revalidatePath(`/sorpresa/${day}`);
+  } catch {
+    // Fuera de una request de Next (p. ej. tests unitarios) no hay store de cache.
+  }
+}
 
 /** Intercambia el token del enlace privado por una cookie de sesión HttpOnly. */
 export async function openPrivateLink(token: unknown): Promise<{ ok: boolean }> {
@@ -31,6 +43,7 @@ export async function markSurpriseOpened(day: unknown): Promise<{ ok: boolean }>
   const access = resolveSurpriseAccess(day, currentInstant(), surprises);
   if (access.status !== "open") return { ok: false };
   await recordSurpriseOpened(recipient.id, access.surprise.id);
+  revalidateGiftSurfaces(day);
   return { ok: true };
 }
 
@@ -51,6 +64,7 @@ export async function claimGift(code: unknown): Promise<ClaimResult> {
 
   const claim = await claimGiftOnce(recipient.id, access.gift.id);
   if (!claim) return { status: "unavailable" };
+  revalidateGiftSurfaces(access.gift.availableFromDay);
   return {
     status: "claimed",
     claim: { status: claim.status, claimedAt: claim.claimedAt },

@@ -1,4 +1,5 @@
 import { CalendarHeart, ExternalLink, MapPin, Music2 } from "lucide-react";
+import { GiftReveal } from "@/components/gifts/gift-reveal";
 import { GiftTicket } from "@/components/gifts/gift-ticket";
 import { AudioPlayer } from "@/components/media/audio-player";
 import { PhotoGallery } from "@/components/media/photo-gallery";
@@ -144,7 +145,9 @@ function Block({ block }: { block: BlockView }) {
       );
     case "regalo":
       return block.gift.available ? (
-        <GiftTicket gift={block.gift} note={block.note} />
+        <GiftReveal code={block.gift.code} alreadyClaimed={Boolean(block.gift.claim)}>
+          <GiftTicket gift={block.gift} note={block.note} />
+        </GiftReveal>
       ) : (
         <p className="text-center text-sm text-tinta-suave">
           Aquí hay un regalo que podrás reclamar a partir del {block.gift.availableFrom}.

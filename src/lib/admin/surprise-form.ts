@@ -97,6 +97,21 @@ function parseFinaleChapters(formData: FormData): SurpriseBlock[] {
   return chapters;
 }
 
+/**
+ * Cupón/regalo opcional que se muestra después del contenido principal
+ * (cartas, fotos, etc.). Los tipos cupon/regalo/experiencia/final lo llevan
+ * en el contenido principal, no aquí.
+ */
+export function parseSurpriseExtras(type: SurpriseType, formData: FormData): SurpriseBlock[] {
+  if (type === "cupon" || type === "regalo" || type === "experiencia" || type === "final") {
+    return [];
+  }
+  const giftId = text(formData, "extra_gift_id");
+  if (!giftId) return [];
+  const note = text(formData, "extra_gift_note");
+  return note ? [{ kind: "regalo", giftId, note }] : [{ kind: "regalo", giftId }];
+}
+
 export function parseSurpriseContent(
   type: SurpriseType,
   formData: FormData,

@@ -134,7 +134,10 @@ export function SurpriseEditor({
     surprise.type === "cupon" || surprise.type === "regalo" || surprise.type === "experiencia"
       ? surprise.content
       : { giftId: gifts[0]?.id ?? "" };
+  const attachedGift = (surprise.extras ?? []).find((block) => block.kind === "regalo");
   const finale = surprise.type === "final" ? (surprise.content as FinaleContent) : { chapters: [] };
+  const canAttachGift =
+    type !== "cupon" && type !== "regalo" && type !== "experiencia" && type !== "final";
 
   const typeOptions = surprise.day === 29 ? (["final"] as SurpriseType[]) : EDITABLE_TYPES;
 
@@ -351,6 +354,37 @@ export function SurpriseEditor({
               <input name="gift_note" defaultValue={giftContent.note ?? ""} className={inputClass} />
             </Field>
           </>
+        ) : null}
+
+        {canAttachGift ? (
+          <div className="space-y-4 rounded-xl border border-niebla bg-marfil/40 p-4">
+            <p className="text-sm font-medium text-tinta">Cupón o regalo al final (opcional)</p>
+            <p className="text-xs text-tinta-suave">
+              Se muestra debajo de la carta/fotos, con el ticket para reclamar.
+            </p>
+            <Field label="Regalo">
+              <select
+                name="extra_gift_id"
+                className={inputClass}
+                defaultValue={attachedGift?.giftId ?? ""}
+              >
+                <option value="">Ninguno</option>
+                {gifts.map((gift) => (
+                  <option key={gift.id} value={gift.id}>
+                    {gift.title} ({gift.id})
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Nota (opcional)">
+              <input
+                name="extra_gift_note"
+                defaultValue={attachedGift?.note ?? ""}
+                className={inputClass}
+                placeholder="Un dulce para empezar diciembre."
+              />
+            </Field>
+          </div>
         ) : null}
 
         {type === "final" ? (

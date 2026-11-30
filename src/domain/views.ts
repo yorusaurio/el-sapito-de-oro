@@ -32,6 +32,7 @@ export interface GiftClaimView {
 export type GiftView =
   | {
       available: true;
+      id: string;
       code: string;
       kind: GiftKind;
       title: string;
@@ -39,6 +40,8 @@ export type GiftView =
       redeem?: string;
       placeholder: boolean;
       claim: GiftClaimView | null;
+      /** URL absoluta del cupón (para QR y compartir). */
+      claimUrl: string;
     }
   | { available: false; availableFrom: string };
 
@@ -101,12 +104,17 @@ export interface ResolveContext {
   claims: ReadonlyMap<string, GiftClaimView>;
 }
 
+export function siteOrigin(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+}
+
 export function giftView(gift: Gift, ctx: Pick<ResolveContext, "now" | "claims">): GiftView {
   if (!isGiftAvailable(gift, ctx.now)) {
     return { available: false, availableFrom: dayLabel(gift.availableFromDay) };
   }
   return {
     available: true,
+    id: gift.id,
     code: gift.code,
     kind: gift.kind,
     title: gift.title,
@@ -114,6 +122,7 @@ export function giftView(gift: Gift, ctx: Pick<ResolveContext, "now" | "claims">
     redeem: gift.redeem,
     placeholder: Boolean(gift.placeholder),
     claim: ctx.claims.get(gift.id) ?? null,
+    claimUrl: `${siteOrigin()}/regalo/${gift.code}`,
   };
 }
 

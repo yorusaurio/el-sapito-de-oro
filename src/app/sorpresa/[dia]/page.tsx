@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DiscoveredCouponsBar } from "@/components/gifts/discovered-coupons-bar";
 import { EnvelopeReveal } from "@/components/surprises/envelope-reveal";
 import { SurpriseBlocks } from "@/components/surprises/surprise-blocks";
 import { BeetleMark } from "@/components/ui/beetle-mark";
@@ -54,7 +55,8 @@ async function Surprise({ params }: Pick<PageProps<"/sorpresa/[dia]">, "params">
   const { view } = result;
   return (
     <main className="noche sobre-oscuro min-h-dvh text-marfil">
-      <div className="seguro-x seguro-abajo mx-auto max-w-3xl pt-[max(1.25rem,env(safe-area-inset-top))]">
+      <DiscoveredCouponsBar variant="dark" />
+      <div className="seguro-x seguro-abajo mx-auto max-w-3xl pt-4">
         <nav className="flex items-center justify-between" aria-label="Navegación">
           <BackToCalendar />
           <p className="versalitas text-marfil/60">

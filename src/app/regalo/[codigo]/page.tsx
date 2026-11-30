@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PrivateGate } from "@/components/gate/private-gate";
+import { DiscoveredCouponsBar } from "@/components/gifts/discovered-coupons-bar";
+import { GiftReveal } from "@/components/gifts/gift-reveal";
 import { GiftTicket } from "@/components/gifts/gift-ticket";
 import { CoverScreen } from "@/components/ui/cover-screen";
 import { WaxSeal } from "@/components/ui/wax-seal";
@@ -60,11 +62,18 @@ async function Gift({ params }: Pick<PageProps<"/regalo/[codigo]">, "params">) {
 
   return (
     <main className="noche sobre-oscuro min-h-dvh text-marfil">
-      <div className="seguro-x seguro-abajo mx-auto flex min-h-dvh max-w-xl flex-col items-center justify-center py-14">
+      <DiscoveredCouponsBar variant="dark" />
+      <div className="seguro-x seguro-abajo mx-auto flex min-h-[70dvh] max-w-xl flex-col items-center justify-center py-10">
         <WaxSeal className="w-14 animate-sello" />
         <p className="versalitas mt-6 text-marfil/70 animate-aparecer">Para {recipient.name}</p>
         <div className="mt-8 w-full animate-aparecer [animation-delay:250ms]">
-          <GiftTicket gift={result.gift} />
+          <GiftReveal
+            code={result.gift.code}
+            alreadyClaimed={Boolean(result.gift.claim)}
+            initiallyOpen
+          >
+            <GiftTicket gift={result.gift} />
+          </GiftReveal>
         </div>
         <CalendarLink />
       </div>
