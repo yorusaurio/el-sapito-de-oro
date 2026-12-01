@@ -23,7 +23,7 @@ export function GiftQr({ url, title }: { url: string; title: string }) {
   }, [url]);
 
   return (
-    <figure className="mx-auto flex w-fit flex-col items-center gap-2">
+    <figure className="mx-auto flex w-fit flex-col items-center">
       <div className="rounded-xl bg-papel p-2.5 ring-1 ring-niebla shadow-[0_12px_28px_-20px_rgb(80_1_21/0.55)]">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -32,9 +32,6 @@ export function GiftQr({ url, title }: { url: string; title: string }) {
           <div className="size-[140px] animate-pulse rounded-md bg-niebla/50" aria-hidden />
         )}
       </div>
-      <figcaption className="max-w-[12rem] text-center text-[11px] leading-4 text-tinta-suave">
-        Escanea para abrir este cupón en el teléfono
-      </figcaption>
     </figure>
   );
 }

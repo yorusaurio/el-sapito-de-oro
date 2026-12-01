@@ -1,11 +1,13 @@
 "use client";
 
-import { Gift as GiftIcon, Sparkles, Ticket } from "lucide-react";
+import { Download, Gift as GiftIcon, MessageCircle, Sparkles, Ticket } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { claimGift } from "@/app/actions";
 import { GiftQr } from "@/components/gifts/gift-qr";
 import type { GiftClaimView, GiftView } from "@/domain/views";
+import { openClaimWhatsApp } from "@/lib/gifts/claim-notify";
+import { downloadGiftPdf } from "@/lib/gifts/gift-pdf";
 
 type AvailableGift = Extract<GiftView, { available: true }>;
 
@@ -23,8 +25,18 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
   const [claim, setClaim] = useState<GiftClaimView | null>(gift.claim);
   const [justClaimed, setJustClaimed] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pdfPending, setPdfPending] = useState(false);
   const [pending, startTransition] = useTransition();
   const Icon = kindIcon[gift.kind];
+
+  const notifyPayload = {
+    title: gift.title,
+    kind: gift.kind,
+    description: gift.description,
+    code: gift.code,
+    claimUrl: gift.claimUrl,
+    redeem: gift.redeem,
+  };
 
   const onClaim = () => {
     setError(null);
@@ -35,6 +47,9 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
           setClaim(result.claim);
           setJustClaimed(result.newlyClaimed);
           router.refresh();
+          if (result.newlyClaimed) {
+            openClaimWhatsApp(notifyPayload, result.claim.claimedAt);
+          }
         } else {
           setError("Este regalo no está disponible para reclamar.");
         }
@@ -42,6 +57,14 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
         setError("No pudimos guardar la reclamación. Inténtalo de nuevo.");
       }
     });
+  };
+
+  const onDownloadPdf = () => {
+    setError(null);
+    setPdfPending(true);
+    void downloadGiftPdf({ ...gift, claim }, note)
+      .catch(() => setError("No se pudo generar el PDF. Inténtalo de nuevo."))
+      .finally(() => setPdfPending(false));
   };
 
   return (
@@ -80,6 +103,14 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
                 <span className="font-serif text-lg italic">{claimDate.format(new Date(claim.claimedAt))}</span>
               </span>
               {gift.redeem ? <p className="mt-5 text-sm leading-6 text-tinta-suave">{gift.redeem}</p> : null}
+              <button
+                type="button"
+                onClick={() => openClaimWhatsApp(notifyPayload, claim.claimedAt)}
+                className="mt-5 inline-flex h-11 w-full max-w-xs items-center justify-center gap-2 rounded-full border border-niebla bg-white/80 px-5 text-sm text-borgona transition hover:bg-white"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Avisar por WhatsApp
+              </button>
             </div>
           ) : (
             <>
@@ -91,7 +122,7 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
               >
                 {pending ? "Guardando…" : "Reclamar"}
               </button>
-              <p className="mt-3 text-xs text-tinta-suave">Solo puede reclamarse una vez.</p>
+              <p className="mt-3 text-xs text-tinta-suave">Solo puede reclamarse una vez. Se abrirá WhatsApp para avisarme.</p>
             </>
           )}
           {error ? <p className="mt-3 text-sm text-frambuesa">{error}</p> : null}
@@ -100,6 +131,15 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
 
         <div className="border-t border-dashed border-niebla/80 px-7 pt-5 pb-7">
           <GiftQr url={gift.claimUrl} title={gift.title} />
+          <button
+            type="button"
+            onClick={onDownloadPdf}
+            disabled={pdfPending}
+            className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-niebla px-5 text-sm text-tinta transition hover:bg-white/80 disabled:opacity-70"
+          >
+            <Download className="size-4" aria-hidden />
+            {pdfPending ? "Preparando PDF…" : "Guardar cupón en PDF"}
+          </button>
         </div>
       </div>
     </article>
