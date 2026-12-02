@@ -11,8 +11,7 @@ import type { BlockView } from "@/domain/views";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
-const DEFAULT_CATCH =
-  "Ajá, te atrapé con las manos en la masa, porque sabía que ibas a hacer esto";
+const DEFAULT_CATCH = "Te conozco tan bien, mi amor, tan bien....";
 
 export function SurpriseBlocks({
   blocks,

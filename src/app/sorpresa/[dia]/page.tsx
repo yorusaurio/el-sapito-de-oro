@@ -86,7 +86,7 @@ function Letter({ view }: { view: SurpriseView }) {
           <SurpriseBlocks
             blocks={view.blocks}
             videoGateId={`dia-${String(view.day).padStart(2, "0")}`}
-            videoGateCatch="Ajá, te atrapé con las manos en la masa, porque sabía que ibas a hacer esto"
+            videoGateCatch="Te conozco tan bien, mi amor, tan bien...."
           />
         </div>
         <LetterFooter />
