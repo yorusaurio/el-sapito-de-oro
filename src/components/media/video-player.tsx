@@ -2,6 +2,7 @@
 
 import { Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
+import { useVideoGate } from "@/components/media/video-gate";
 import { MediaPending } from "./media-pending";
 import { formatTime } from "./format-time";
 
@@ -17,6 +18,7 @@ type IOSVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 export function VideoPlayer({ src, poster, aspectRatio, captions }: VideoPlayerProps) {
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<IOSVideo>(null);
+  const { markWatched } = useVideoGate();
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -67,7 +69,10 @@ export function VideoPlayer({ src, poster, aspectRatio, captions }: VideoPlayerP
         onClick={toggle}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onEnded={() => {
+          setPlaying(false);
+          markWatched();
+        }}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
         onVolumeChange={(event) => {

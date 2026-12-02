@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { claimGift } from "@/app/actions";
 import { GiftQr } from "@/components/gifts/gift-qr";
+import { useVideoGate } from "@/components/media/video-gate";
 import type { GiftClaimView, GiftView } from "@/domain/views";
 import { openClaimWhatsApp } from "@/lib/gifts/claim-notify";
 import { downloadGiftPdf } from "@/lib/gifts/gift-pdf";
@@ -22,12 +23,15 @@ const claimDate = new Intl.DateTimeFormat("es-PE", {
 
 export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string }) {
   const router = useRouter();
+  const { active: videoGate, watched, catchPhrase } = useVideoGate();
   const [claim, setClaim] = useState<GiftClaimView | null>(gift.claim);
   const [justClaimed, setJustClaimed] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [caught, setCaught] = useState(false);
   const [pdfPending, setPdfPending] = useState(false);
   const [pending, startTransition] = useTransition();
   const Icon = kindIcon[gift.kind];
+  const locked = videoGate && !watched && !claim;
 
   const notifyPayload = {
     title: gift.title,
@@ -40,6 +44,11 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
 
   const onClaim = () => {
     setError(null);
+    if (locked) {
+      setCaught(true);
+      return;
+    }
+    setCaught(false);
     startTransition(async () => {
       try {
         const result = await claimGift(gift.code);
@@ -120,11 +129,20 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
                 disabled={pending}
                 className="inline-flex h-12 w-full max-w-xs items-center justify-center rounded-full bg-borgona px-8 text-[15px] font-medium text-marfil shadow-[0_12px_24px_-14px_rgb(80_1_21/0.9)] transition hover:bg-frambuesa active:scale-[0.98] disabled:opacity-70"
               >
-                {pending ? "Guardando…" : "Reclamar"}
+                {pending ? "Guardando…" : locked ? "Reclamar (casi…)" : "Reclamar"}
               </button>
-              <p className="mt-3 text-xs text-tinta-suave">Solo puede reclamarse una vez. Se abrirá WhatsApp para avisarme.</p>
+              <p className="mt-3 text-xs text-tinta-suave">
+                {locked
+                  ? "Primero termina el videíto. Luego sí podrás reclamar."
+                  : "Solo puede reclamarse una vez. Se abrirá WhatsApp para avisarme."}
+              </p>
             </>
           )}
+          {caught && locked ? (
+            <p className="mt-4 font-serif text-lg italic text-borgona text-balance" role="status">
+              {catchPhrase}
+            </p>
+          ) : null}
           {error ? <p className="mt-3 text-sm text-frambuesa">{error}</p> : null}
           {gift.placeholder ? <p className="mt-4 text-xs text-tinta-suave">Regalo provisional de prueba.</p> : null}
         </div>

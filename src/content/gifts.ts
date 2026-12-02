@@ -17,4 +17,17 @@ export const GIFTS: readonly Gift[] = [
     availableFromDay: 1,
     placeholder: false,
   },
+  {
+    id: "squishy-pina",
+    code: "W6Y8pgPRs3hU9VCUb969",
+    kind: "cupon",
+    title: "Squishy piña",
+    description: [
+      "Vale por un squishy en forma de piña.",
+      "Suavecito, apretable y con vibes de Portal… más o menos.",
+    ],
+    redeem: "Muéstrale esta pantalla a Sebastián para canjearlo.",
+    availableFromDay: 2,
+    placeholder: false,
+  },
 ];

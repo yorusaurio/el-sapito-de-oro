@@ -83,7 +83,11 @@ function Letter({ view }: { view: SurpriseView }) {
       <article className="papel mt-6 rounded-[6px] px-6 py-10 text-tinta shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] sm:mt-10 sm:px-14 sm:py-16">
         <LetterHeader view={view} />
         <div className="mt-10">
-          <SurpriseBlocks blocks={view.blocks} />
+          <SurpriseBlocks
+            blocks={view.blocks}
+            videoGateId={`dia-${String(view.day).padStart(2, "0")}`}
+            videoGateCatch="Ajá, te atrapé con las manos en la masa, porque sabía que ibas a hacer esto"
+          />
         </div>
         <LetterFooter />
       </article>

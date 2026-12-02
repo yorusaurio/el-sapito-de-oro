@@ -8,11 +8,11 @@ import { TITULOS_PRELIMINARES } from "./titulos";
  */
 export const DECEMBER_SURPRISES: readonly Surprise[] = TITULOS_PRELIMINARES.filter(
   (entry) => entry.day <= 28,
-).map((entry) =>
-  entry.day === 1
-    ? cartaUno(entry.letter, entry.title)
-    : pendiente(entry.day, entry.letter, entry.title),
-);
+).map((entry) => {
+  if (entry.day === 1) return cartaUno(entry.letter, entry.title);
+  if (entry.day === 2) return cartaDos(entry.letter, entry.title);
+  return pendiente(entry.day, entry.letter, entry.title);
+});
 
 /** Día 1: carta de inauguración + cupón Starburst. */
 function cartaUno(letter: string, title: string): Surprise {
@@ -45,6 +45,49 @@ function cartaUno(letter: string, title: string): Surprise {
         kind: "regalo",
         giftId: "gomitas-starburst",
         note: "Un dulce para empezar diciembre.",
+      },
+    ],
+  };
+}
+
+/** Día 2: carta Portal 2 + video + cupón squishy piña. */
+function cartaDos(letter: string, title: string): Surprise {
+  return {
+    id: "dia-02",
+    day: 2,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Amor,",
+      paragraphs: [
+        "Si hay algo que nunca voy a olvidar de nuestras partidas de Portal 2, es ese bendito cubo que pasó y que, aunque nunca llegué a ver, nos sacó tantas risas. JAJAJA. Increíble cómo llegábamos a integrarnos en ese juego, haciendo tú unos niveles y yo otros, compartiendo cada pequeño logro y cada momento en el que no teníamos ni idea de qué hacer.",
+        "Pero, ¿sabes qué es algo que siempre me ha asombrado de ti? Tu capacidad de adaptación. Amor, tú podías entrar a un nivel y, en cuestión de segundos, ya estabas entendiendo qué hacer, mientras yo necesitaba al menos cinco minutos para darme cuenta de dónde estaba parado. JAJAJA. Y eso es algo que siempre he admirado de ti, incluso desde que éramos amigos.",
+        "Eres sumamente capaz para todo, amor. Eres recontra inteligente y tienes una capacidad de adaptación que me deja sin palabras. De verdad, me quito el sombrero ante ti. WOW. Y sí, esa es una de las tantas cosas que me enamoran de ti: verte desenvolverte con tanta facilidad, ser tan hábil y quedarme mirando, a veces, pensando en lo increíble que llegas a ser. Icónica, simplemente. JAJAJA.",
+        "Y hablando de quedarme mirando… ¿qué bonita sonrisa tienes, amor? Sé que no tiene absolutamente nada que ver con lo que estaba diciendo, pero tenía que mencionarlo. JAJAJA. Esto es como esas veces en las que estoy hablando de algo y, de pronto, me distraigo con cualquier otra cosa. Y sí, amor, realmente me acaba de pasar.",
+        "Pero es que tienes una sonrisa tan bonita, tan contagiosa, que es imposible no sonreír contigo. Y ni hablar de tus chistes, que son sumamente superiores a los míos. Aunque, debo admitirlo, me dio mucha risa que, después de pasar varios días conviviendo entre comillas, comenzaras a copiar mis chistes. JAJAJAJA. Fue por un breve momento, pero al fin y al cabo, ¡mis chistes! MUAJAJAJA.",
+        "Me encanta que podamos compartir momentos así, que algo tan sencillo como jugar juntos termine convirtiéndose en un recuerdo que me haga sonreír cada vez que lo pienso. Y me encanta que, incluso en medio de una partida, pueda descubrir cosas de ti que me hagan admirarte todavía más.",
+        "Cada una de estas cartas tiene algo que la distingue y la hace mágica. Y espero que esta te guste tanto como a mí me está gustando preparar cada detalle para ti. Me hace muy feliz pensar que, algún día, vas a leer todo esto y recordar conmigo cada uno de esos momentos.",
+        "Ahora, yo sé que ahorita estás pensando: «¿Y ahora qué cupón tendré este día? ¿Algo que tenga que ver con el cubo?».",
+        "Y SÍ, AMOR. JAJAJAJA.",
+        "Sonido de tambores…",
+        "Pero antes de revelar qué te espera hoy, tenemos algo especial.",
+        "He preparado un videíto con muchísimo cariño para este momento, y espero que lo disfrutes tanto como yo disfruté preparándolo.",
+        "Así que, mi amor, ponte cómoda, dale play y disfruta.",
+        "¡Que comience el espectáculo!",
+      ],
+    },
+    extras: [
+      {
+        kind: "video",
+        video: { path: "dia-02/dia-02-video.mp4" },
+        caption: "Un videíto con muchísimo cariño.",
+      },
+      {
+        kind: "regalo",
+        giftId: "squishy-pina",
+        note: "Sí, amor: tiene que ver con el cubo… a su manera.",
       },
     ],
   };

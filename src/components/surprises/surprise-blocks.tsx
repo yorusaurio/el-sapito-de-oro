@@ -1,27 +1,50 @@
+"use client";
+
 import { CalendarHeart, ExternalLink, MapPin, Music2 } from "lucide-react";
 import { GiftReveal } from "@/components/gifts/gift-reveal";
 import { GiftTicket } from "@/components/gifts/gift-ticket";
 import { AudioPlayer } from "@/components/media/audio-player";
 import { PhotoGallery } from "@/components/media/photo-gallery";
+import { VideoGateProvider } from "@/components/media/video-gate";
 import { VideoPlayer } from "@/components/media/video-player";
 import type { BlockView } from "@/domain/views";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
-export function SurpriseBlocks({ blocks, chapters = false }: { blocks: BlockView[]; chapters?: boolean }) {
+const DEFAULT_CATCH =
+  "Ajá, te atrapé con las manos en la masa, porque sabía que ibas a hacer esto";
+
+export function SurpriseBlocks({
+  blocks,
+  chapters = false,
+  videoGateId = null,
+  videoGateCatch = DEFAULT_CATCH,
+}: {
+  blocks: BlockView[];
+  chapters?: boolean;
+  /** Si hay video + regalito, bloquea el cupón hasta terminar el video. */
+  videoGateId?: string | null;
+  videoGateCatch?: string;
+}) {
+  const hasVideo = blocks.some((block) => block.kind === "video");
+  const hasGift = blocks.some((block) => block.kind === "regalo");
+  const gateId = hasVideo && hasGift ? videoGateId : null;
+
   return (
-    <div className="space-y-12">
-      {blocks.map((block, index) => (
-        <section key={index} aria-label={chapters ? `Capítulo ${ROMAN[index] ?? index + 1}` : undefined}>
-          {chapters && blocks.length > 1 ? (
-            <p className="versalitas mb-5 text-center text-frambuesa" aria-hidden>
-              {ROMAN[index] ?? index + 1}
-            </p>
-          ) : null}
-          <Block block={block} />
-        </section>
-      ))}
-    </div>
+    <VideoGateProvider gateId={gateId} catchPhrase={videoGateCatch}>
+      <div className="space-y-12">
+        {blocks.map((block, index) => (
+          <section key={index} aria-label={chapters ? `Capítulo ${ROMAN[index] ?? index + 1}` : undefined}>
+            {chapters && blocks.length > 1 ? (
+              <p className="versalitas mb-5 text-center text-frambuesa" aria-hidden>
+                {ROMAN[index] ?? index + 1}
+              </p>
+            ) : null}
+            <Block block={block} />
+          </section>
+        ))}
+      </div>
+    </VideoGateProvider>
   );
 }
 
