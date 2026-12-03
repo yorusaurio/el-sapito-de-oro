@@ -10,7 +10,7 @@ export const TITULOS_PRELIMINARES: readonly {
 }[] = [
   { day: 1, letter: "F", title: "Feliz de que la vida nos haya juntado" },
   { day: 2, letter: "E", title: "El cubo de Portal 2 que nunca olvidaré" },
-  { day: 3, letter: "L", title: "Las aventuras con el mono de Parque de las Leyendas" },
+  { day: 3, letter: "L", title: "Lo bonito de estos 9 meses." },
   { day: 4, letter: "I", title: "Inolvidables lupetines" },
   { day: 5, letter: "Z", title: "Zarpado nuestro amor por el sapito" },
   { day: 6, letter: "C", title: "Cada partida de kart contigo" },

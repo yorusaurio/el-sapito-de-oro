@@ -11,6 +11,7 @@ export const DECEMBER_SURPRISES: readonly Surprise[] = TITULOS_PRELIMINARES.filt
 ).map((entry) => {
   if (entry.day === 1) return cartaUno(entry.letter, entry.title);
   if (entry.day === 2) return cartaDos(entry.letter, entry.title);
+  if (entry.day === 3) return cartaTres(entry.letter, entry.title);
   return pendiente(entry.day, entry.letter, entry.title);
 });
 
@@ -88,6 +89,47 @@ function cartaDos(letter: string, title: string): Surprise {
         kind: "regalo",
         giftId: "squishy-pina",
         note: "Sí, amor: tiene que ver con el cubo… a su manera.",
+      },
+    ],
+  };
+}
+
+/** Día 3: nueve meses + cupón del polo. El diseño del polo no se revela aquí. */
+function cartaTres(letter: string, title: string): Surprise {
+  return {
+    id: "dia-03",
+    day: 3,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Amor,",
+      paragraphs: [
+        "Hoy es un 3 y me hace inmensamente feliz. Porque es uno de esos días en los que no solo celebramos un mes más juntos, sino que también podemos hacer una pequeña referencia a los cumpleaños, esos días que tanto nos gusta celebrar.",
+        "Me encanta vivir esta magia de preparar, mes a mes, un día 3 que sea distinto, especial y nuestro. Y quiero que sepas algo: cuando alguna vez te diga que no te daré nada un 3, no me creas demasiado. Porque, aunque intente hacerme el desentendido, de lo más profundo de mi corazón siempre van a nacer unas ganas inmensas de hacerte o regalarte alguito. Así sean esos caramelos de cereza que venden en Metro y que, por mi culpa, casi te mandan al otro plano. JAJAJA.",
+        "Quiero darte las gracias por lo grandiosa que eres como compañera, enamorada y amiga. He tenido la fortuna de conocer y disfrutar esas tres facetas de ti, y no sabes lo agradecido que estoy por ello. No puedo sentirme más afortunado de tener a mi lado a una mujer tan increíble como tú. Desde aquel primer día en el que me diste la oportunidad de conquistarte, no he querido dejar de enamorarte. Y es que despiertas en mí unas ganas tan bonitas de hacerte feliz que, sinceramente, uno de los premios más grandes que puedo recibir es verte sonreír, saber que estás bien y tener la oportunidad de llenarte de besos. Me encanta sentir que puedo compartir mi vida contigo, que puedo ser esa persona a la que le cuentes tus alegrías, tus preocupaciones, tus ocurrencias y hasta esas pequeñas cosas que quizás para el resto del mundo no significan mucho, pero que para mí se vuelven importantes simplemente porque vienen de ti.",
+        "Gracias por tenerme paciencia, especialmente en esos momentos en los que las cosas no son tan sencillas. Sé que no siempre todo es perfecto, que hay días en los que podemos tener diferencias, en los que cuesta un poquito más entendernos o en los que nuestras emociones nos juegan una mala pasada. Pero ¿sabes qué? Lejos de hacerme dudar de lo que siento por ti, esos momentos me han permitido comprender todavía más lo valioso que es tenerte a mi lado. Porque amar también es aprender, escuchar, reconocer cuando nos equivocamos y tener la voluntad de mejorar para cuidar a la persona que tenemos enfrente. Y yo quiero seguir aprendiendo contigo, quiero que podamos equivocarnos y encontrar la manera de solucionarlo juntos, que nunca nos falten las ganas de entendernos y que siempre encontremos motivos para volver a abrazarnos.",
+        "Hoy me doy cuenta de que nos hemos vuelto más fuertes, de que, conforme nuestra relación avanza, también lo hace la seguridad con la que elegimos estar juntos. Y me gusta muchísimo eso. Me gusta saber que ya no somos solamente dos personas que se quieren muchísimo, sino dos personas que están aprendiendo a construir, a comprometerse y a cuidar algo que consideran importante. Me hace feliz ver cómo vamos creciendo, cómo poco a poco encontramos nuestra manera de llevar esta relación y cómo, a pesar de todo lo que pueda presentarse, seguimos teniendo esa disposición de caminar de la mano. No espero que todos nuestros días sean perfectos, pero sí deseo que nunca perdamos esas ganas de hacer que lo nuestro siga siendo un lugar bonito al que ambos queramos volver.",
+        "Gracias por ese compromiso que nace de ti, por demostrarme con tus acciones que también quieres cuidar lo nuestro y por darle importancia a esas pequeñas cosas que sabes que significan mucho para mí. Quizás no siempre encuentre las palabras exactas para explicarte cuánto valoro eso, pero créeme que lo veo, lo siento y lo agradezco. Me hace sentir querido saber que no soy el único que tiene ganas de construir algo bonito, que tengo a una compañera que también pone de su parte y que, a su manera, me demuestra que quiere seguir aquí. Y espero que tú también puedas sentir eso de mí, porque quiero que tengas la tranquilidad de saber que tienes a alguien que te elige, que te valora y que tiene muchísimas ganas de seguir haciendo las cosas bien contigo.",
+        "Mi amor, no he dejado de pensar en ti desde aquel 3 de enero. ¡Qué barbaridad! A veces me pongo a pensar en todo lo que ha pasado desde entonces y me parece increíble que una decisión que tomé con tantas ganas me haya regalado tantos recuerdos, tantas risas y tantas emociones bonitas. Eres, sin duda, una de las casualidades más increíbles, grandiosas y preciosas que me han sucedido en la vida. Y me alegra muchísimo haberme atrevido a preguntarte si querías estar a mi lado, porque de no haberlo hecho, me habría perdido de tantas cosas bonitas que hoy tengo la dicha de vivir contigo.",
+        "Si algo tengo claro después de estos nueve meses es que me sigue encantando elegirte, descubrirte y encontrar nuevas razones para enamorarme de ti. Me sigue emocionando pensar en todas las cosas que todavía nos faltan por vivir, en los lugares que conoceremos, las anécdotas que acumularemos y las tonterías que seguramente terminaremos recordando entre carcajadas. No sé exactamente qué nos tiene preparado la vida, pero sí sé que me hace muchísima ilusión seguir descubriéndolo contigo. Quiero seguir siendo parte de tus días, acompañarte en tus sueños, celebrar tus logros, abrazarte cuando las cosas no salgan como esperabas y recordarte, todas las veces que haga falta, lo maravillosa que eres.",
+        "Ojalá nos queden muchísimos días 3 por celebrar, muchísimos cumpleaños que convertir en pequeñas aventuras y muchísimas razones para seguir sintiéndonos afortunados de habernos encontrado.",
+        "Te amo, mi amor. Gracias por estos nueve meses tan nuestros y por hacer que aquel 3 de enero siga siendo una de las fechas más bonitas de mi vida.",
+      ],
+      closing: "Con todo mi amor,",
+      signature: "Sebastián ❤️",
+    },
+    extras: [
+      {
+        kind: "video",
+        video: { path: "dia-03/dia-03-video.mp4" },
+        caption: "Un videíto para estos nueve meses.",
+      },
+      {
+        kind: "regalo",
+        giftId: "polo-nueve-meses",
+        note: "Lo he hecho con mucho cariño. El diseño es un secreto: lo vas a ver en persona. Muajaja.",
       },
     ],
   };

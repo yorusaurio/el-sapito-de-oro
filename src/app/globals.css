@@ -26,6 +26,9 @@
   --animate-gift-float: gift-float 3.2s ease-in-out infinite;
   --animate-nav-drop: nav-drop 780ms var(--ease-carta) both;
   --animate-gift-spark: gift-spark 900ms var(--ease-carta) both;
+  --animate-nine-draw: nine-draw 1.55s var(--ease-carta) forwards;
+  --animate-nine-rise: nine-rise 900ms var(--ease-carta) forwards;
+  --animate-nine-dot: nine-dot 520ms var(--ease-carta) forwards;
 
   @keyframes aparecer {
     from {
@@ -77,6 +80,34 @@
     from {
       opacity: 0;
       transform: translateY(-110%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes nine-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes nine-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes nine-dot {
+    from {
+      opacity: 0;
+      transform: scale(0.35);
     }
     to {
       opacity: 1;
@@ -191,6 +222,39 @@
     --spark-x: 8px;
     --spark-y: -68px;
     animation-delay: 140ms;
+  }
+
+  /* Obertura del día 3: nueve meses. El anillo mide r=78 → 2πr ≈ 490. */
+  .nine-ring {
+    stroke-dasharray: 490;
+    stroke-dashoffset: 490;
+  }
+
+  .nine-rise,
+  .nine-dot {
+    opacity: 0;
+  }
+
+  .nine-months-play .nine-ring {
+    animation: var(--animate-nine-draw);
+  }
+
+  .nine-months-play .nine-rise {
+    animation: var(--animate-nine-rise);
+  }
+
+  .nine-months-play .nine-dot {
+    animation: var(--animate-nine-dot);
+  }
+
+  .nine-months-still .nine-ring {
+    stroke-dashoffset: 0;
+  }
+
+  .nine-months-still .nine-rise,
+  .nine-months-still .nine-dot {
+    opacity: 1;
+    transform: none;
   }
 }
 

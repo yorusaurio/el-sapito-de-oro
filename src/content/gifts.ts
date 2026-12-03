@@ -30,4 +30,18 @@ export const GIFTS: readonly Gift[] = [
     availableFromDay: 2,
     placeholder: false,
   },
+  {
+    id: "polo-nueve-meses",
+    code: "J7cW7igTheu6sXahGeTY",
+    kind: "cupon",
+    title: "Polo de los 9 meses",
+    description: [
+      "Vale por un polo boxy fit color negro, personalizado por Yorusito Store.",
+      "Hecho a tu medida, a tu gusto, y para conmemorar estos 9 meses.",
+      "El diseño es un secreto: lo vas a ver en persona.",
+    ],
+    redeem: "Muéstrale esta pantalla a Sebastián para canjearlo.",
+    availableFromDay: 3,
+    placeholder: false,
+  },
 ];

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DiscoveredCouponsBar } from "@/components/gifts/discovered-coupons-bar";
 import { EnvelopeReveal } from "@/components/surprises/envelope-reveal";
+import { NineMonthsOverture } from "@/components/surprises/nine-months";
 import { SurpriseBlocks } from "@/components/surprises/surprise-blocks";
 import { BeetleMark } from "@/components/ui/beetle-mark";
 import { CoverScreen } from "@/components/ui/cover-screen";
@@ -69,6 +70,7 @@ async function Surprise({ params }: Pick<PageProps<"/sorpresa/[dia]">, "params">
           alreadyOpened={view.alreadyOpened}
           finale={view.finale}
           label={`${view.weekday} ${view.date}`}
+          cue={view.day === 3 ? "Toca el sello. Hoy son nueve meses." : undefined}
         >
           {view.finale ? <Finale view={view} /> : <Letter view={view} />}
         </EnvelopeReveal>
@@ -79,7 +81,7 @@ async function Surprise({ params }: Pick<PageProps<"/sorpresa/[dia]">, "params">
 
 function Letter({ view }: { view: SurpriseView }) {
   return (
-    <>
+    <NineMonthsOverture active={view.day === 3}>
       <article className="papel mt-6 rounded-[6px] px-6 py-10 text-tinta shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] sm:mt-10 sm:px-14 sm:py-16">
         <LetterHeader view={view} />
         <div className="mt-10">
@@ -92,7 +94,7 @@ function Letter({ view }: { view: SurpriseView }) {
         <LetterFooter />
       </article>
       <DayNavigation view={view} />
-    </>
+    </NineMonthsOverture>
   );
 }
 
@@ -131,6 +133,7 @@ function Finale({ view }: { view: SurpriseView }) {
 function LetterHeader({ view }: { view: SurpriseView }) {
   return (
     <header className="text-center">
+      {view.day === 3 ? <p className="versalitas mb-4 text-borgona">Nueve meses</p> : null}
       <p className="versalitas text-frambuesa">
         {view.kindLabel} · {view.weekday} {view.date}
       </p>

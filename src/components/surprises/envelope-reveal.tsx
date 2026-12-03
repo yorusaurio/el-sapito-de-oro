@@ -14,6 +14,8 @@ interface EnvelopeRevealProps {
   alreadyOpened: boolean;
   finale: boolean;
   label: string;
+  /** Frase del sello. Si no se pasa, usa la del calendario. */
+  cue?: string;
   children: ReactNode;
 }
 
@@ -21,7 +23,7 @@ interface EnvelopeRevealProps {
  * Sobre cerrado que se abre con un gesto. El contenido ya fue autorizado por
  * el servidor; al abrirlo se registra la sorpresa como descubierta.
  */
-export function EnvelopeReveal({ day, alreadyOpened, finale, label, children }: EnvelopeRevealProps) {
+export function EnvelopeReveal({ day, alreadyOpened, finale, label, cue, children }: EnvelopeRevealProps) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>(alreadyOpened ? "open" : "sealed");
   const content = useRef<HTMLDivElement>(null);
@@ -97,7 +99,7 @@ export function EnvelopeReveal({ day, alreadyOpened, finale, label, children }: 
         </span>
       </button>
       <p className="versalitas mt-10 text-marfil/70" aria-live="polite">
-        {opening ? "Abriendo…" : finale ? "Toca para abrir el último sobre" : "Toca el sello para abrir"}
+        {opening ? "Abriendo…" : (cue ?? (finale ? "Toca para abrir el último sobre" : "Toca el sello para abrir"))}
       </p>
     </div>
   );
