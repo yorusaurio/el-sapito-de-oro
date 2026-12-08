@@ -112,6 +112,18 @@ export function parseSurpriseExtras(type: SurpriseType, formData: FormData): Sur
   return note ? [{ kind: "regalo", giftId, note }] : [{ kind: "regalo", giftId }];
 }
 
+/**
+ * El formulario solo edita el cupón final. Las fotos (y el resto de bloques)
+ * que ya vivían en el sobre se conservan; si no, guardar la carta las borra.
+ */
+export function mergePreservedExtras(
+  existing: readonly SurpriseBlock[] | undefined,
+  edited: readonly SurpriseBlock[],
+): SurpriseBlock[] {
+  const preserved = (existing ?? []).filter((block) => block.kind !== "regalo");
+  return [...preserved, ...edited];
+}
+
 export function parseSurpriseContent(
   type: SurpriseType,
   formData: FormData,

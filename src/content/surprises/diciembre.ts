@@ -12,6 +12,10 @@ export const DECEMBER_SURPRISES: readonly Surprise[] = TITULOS_PRELIMINARES.filt
   if (entry.day === 1) return cartaUno(entry.letter, entry.title);
   if (entry.day === 2) return cartaDos(entry.letter, entry.title);
   if (entry.day === 3) return cartaTres(entry.letter, entry.title);
+  if (entry.day === 4) return cartaCuatro(entry.letter, entry.title);
+  if (entry.day === 5) return cartaCinco(entry.letter, entry.title);
+  if (entry.day === 6) return cartaSeis(entry.letter, entry.title);
+  if (entry.day === 7) return cartaSiete(entry.letter, entry.title);
   return pendiente(entry.day, entry.letter, entry.title);
 });
 
@@ -130,6 +134,196 @@ function cartaTres(letter: string, title: string): Surprise {
         kind: "regalo",
         giftId: "polo-nueve-meses",
         note: "Lo he hecho con mucho cariño. El diseño es un secreto: lo vas a ver en persona. Muajaja.",
+      },
+    ],
+  };
+}
+
+/** Día 4: Cajamarca, lupetines, la foto del espejo y el collar de gatito. */
+function cartaCuatro(letter: string, title: string): Surprise {
+  return {
+    id: "dia-04",
+    day: 4,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amor:",
+      paragraphs: [
+        "Ya te lo he dicho muchas veces: me encanta Cajamarca. Creo que he descubierto un lugar que jamás imaginé visitar y que, a día de hoy, si alguien me preguntara si volvería, mi respuesta sería un sí rotundo. Pero, después de pensarlo tantas veces, he llegado a comprender que no es necesariamente el lugar lo que me hace querer regresar, sino todos los momentos que tengo contigo allá. Porque Cajamarca terminó convirtiéndose en un pedacito de nuestra historia, en el escenario de recuerdos que guardo con muchísimo cariño y, sobre todo, en el lugar donde te dije por primera vez que te amaba.",
+        "Solo necesito cerrar los ojos para regresar a aquel 01 de mayo. Puedo recordar perfectamente ese día en el que yo parecía no encontrar las palabras, pero mi corazón las tenía todas preparadas. Tú sospechabas algo por mi carita, por mi comportamiento y por esa manera tan particular que tenía de mirarte. Quizá no sabía cómo encontrar el momento perfecto para decírtelo, pero lo cierto es que me nacía hacerlo. Y qué bonito es pensar que un lugar puede guardar un recuerdo tan grande, uno al que volvería incontables veces con tal de revivirlo. Aquel día no solamente te dije que te amaba, también descubrí lo bonito que era compartir contigo algo que llevaba tiempo creciendo dentro de mí.",
+        "He soñado incontables veces con nuestros recorridos por Cajamarca. A veces me descubro recordando sus calles, los lugares que visitamos y aquellas pequeñas aventuras que vivimos juntos. Me imagino nuevamente caminando a tu lado, con una sonrisa en el rostro y esa sensación tan bonita de saber que estoy exactamente donde quiero estar. Y es que, aunque parezca curioso, hay momentos en los que extraño muchísimo estar allá contigo. Me invade una nostalgia bonita, de esas que no entristecen, sino que te recuerdan lo afortunado que eres por haber vivido algo que quisieras repetir una y otra vez.",
+        "Si algún día me pierdo, ten por seguro que podrás encontrarme en Cajamarca, esperándote y seguramente comiendo un lupetín. Porque hasta esos pequeños detalles terminan convirtiéndose en recuerdos inolvidables cuando los comparto contigo. Me encanta que podamos tener nuestras propias anécdotas, nuestras pequeñas costumbres y esas cosas que, para cualquier otra persona, quizá no significan demasiado, pero que para nosotros tienen una historia detrás.",
+        "La última vez que fuimos también significó muchísimo para mí. Me encantó poder convivir unos días contigo, despertar sabiendo que estabas cerquita, compartir nuestras comidas, recorrer lugares y, sobre todo, experimentar tantas cosas por primera vez juntos. No sabes cuánto me ilusiona pensar en todas las experiencias que todavía nos esperan. Me impulsa y me motiva saber que tengo a alguien con quien quiero descubrir tantos lugares, vivir nuevas aventuras y construir recuerdos que algún día podamos mirar hacia atrás con una sonrisa. Porque me encanta tu compañía, me encanta tenerte cerca, me encanta compartir mis días contigo y me encanta poder decirle al mundo que estoy junto a ti.",
+        "Sé que pronto volveremos. Y cuando lo hagamos, estoy seguro de que habrá muchas más historias que contar, muchas más fotografías que guardar y muchísimas sonrisas que compartir. Ya me imagino disfrutando nuevamente de unos ricos langostinos a la parrilla, de esos que solamente allá saben preparar, mientras seguimos creando recuerdos que algún día también extrañaremos.",
+        "¿Sabes algo, amor? Creo que Cajamarca dejó una huella muy especial en mí porque, de alguna manera, cada rincón terminó recordándome a ti. Es curioso cómo un lugar puede cambiar tanto de significado cuando lo compartes con la persona que amas. Antes era simplemente un destino que nunca imaginé conocer; ahora es un lugar al que siempre voy a querer regresar, porque allí tengo recuerdos que no cambiaría por nada.",
+        "Y si algún día alguien me pregunta qué es Cajamarca para mí, probablemente podría hablarle de sus paisajes, sus calles, su comida y de lo bonito que es conocerla. Pero la verdad es que ninguna de esas cosas sería suficiente para explicarlo. Porque Cajamarca también es aquel primer «te amo», son nuestras caminatas, nuestras risas, nuestros días juntos y todas esas pequeñas historias que construimos sin darnos cuenta.",
+        "Cajamarca siempre serás tú, mi amor. Y es imposible que vuelva a ese lugar y no desee tenerte a mi lado. Porque, si algo tengo claro, es que todos los caminos que me lleven de regreso a Cajamarca serán mucho más bonitos si los recorro contigo.",
+      ],
+      closing: "Con todo mi amor, y con muchísimas ganas de volver a perdernos juntos por Cajamarca.",
+      signature: "Tu Sebastián ❤️",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        caption: "En Cajamarca, contigo.",
+        photos: [
+          {
+            path: "dia-04/dia-04-foto.jpg",
+            alt: "Los dos en el reflejo de un espejo redondo con marco dorado.",
+            width: 720,
+            height: 1280,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "collar-aretes-gatito",
+      },
+    ],
+  };
+}
+
+/** Día 5: Parque de las Leyendas, el monito aliancista y los Cherry Drops. */
+function cartaCinco(letter: string, title: string): Surprise {
+  return {
+    id: "dia-05",
+    day: 5,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amor:",
+      paragraphs: [
+        "Para mí, ir al zoológico siempre ha sido darle rienda suelta a mi imaginación y dejarme sorprender por la cantidad de animales que puedo encontrar. ¡Qué increíble fue aquel día en el zoológico! Hacía muchísimo tiempo que no visitaba el Parque de las Leyendas, pues la última vez había sido durante una salida de estudios de mi colegio. Habían pasado tantos años desde entonces que regresar me hacía bastante ilusión, pero esta vez había algo que lo hacía todavía más especial: no estaba regresando con mis compañeros de clase, sino contigo. Todavía recuerdo esa timidez que teníamos por estar pasando de ser amigos a salientes, esa sensación de estar descubriendo una nueva etapa entre nosotros, en la que cada salida significaba una oportunidad para conocernos un poquito más. Y, a pesar de esa timidez, fue un paseo encantador. Me hacía muchísima ilusión compartir contigo una experiencia así y descubrir juntos todo lo que nos esperaba en aquel lugar.",
+        "Recorrimos múltiples regiones, pasamos por diferentes ambientes y conocimos muchísimos animales, pero creo que hay uno que se ganó un lugar especial en nuestra historia: nuestro monito aliancista. JAJAJAJA. Esa fotografía que le tomamos es uno de esos recuerdos que difícilmente podría olvidar. Agradezco muchísimo que hayas tenido tanta predisposición cuando te propuse el plan, porque ni siquiera pasaron dos semanas y ya estábamos en el Parque de las Leyendas, leyendeando juntos. ¡Qué bonito es encontrar a alguien que no solamente escucha tus ocurrencias, sino que también se anima a vivirlas contigo! Creo que desde entonces fui descubriendo lo afortunado que era al tener a alguien con quien podía compartir mis ideas, incluso aquellas que podían parecer un poquito inesperadas.",
+        "A pesar de que el sol te quitó un tonito de piel, tú estabas feliz y emocionada viendo a los animales, tal como lo estaba yo. Y es que, si te soy sincero, durante aquella salida no estabas al lado de Sebastián, sino de Sebitas: ese niño tan dulce al que le encantaba observar los animales, descubrir sus diferentes orígenes y quedarse maravillado con cada uno de ellos. Me hacía muchísima ilusión llegar a la zona de los felinos porque, cuando era pequeño, tenía unas ocurrencias bastante particulares. Llegaba a pensar que mi gatito algún día podría crecer hasta convertirse en uno de esos enormes felinos o que, quizá, en alguno de mis cumpleaños, mi papá aparecería con un caballo de regalo. JAJAJA. Qué bonito es poder reencontrarme con ese niño que todavía llevo dentro y que, por un ratito, pudo disfrutar de todas esas maravillas acompañado de la persona que ama.",
+        "Y creo que hay algo especialmente bonito en eso, amor. A medida que vamos creciendo, muchas veces dejamos de lado esas pequeñas ilusiones que teníamos cuando éramos niños. Nos acostumbramos a mirar las cosas de otra manera, a pensar en tantas responsabilidades y a dejar de sorprendernos con detalles que antes nos parecían extraordinarios. Pero contigo siento que puedo recuperar un poquito de esa emoción. Puedo emocionarme viendo animales, contarte mis ocurrencias, reírme de cualquier tontería y disfrutar sin preocuparme por parecer demasiado niño. Me gusta saber que puedo mostrarte esas partes de mí y que, en lugar de esconderlas, puedo compartirlas contigo. No sabes cuánto valoro tener a alguien con quien puedo ser Sebastián, pero también volver a ser Sebitas.",
+        "Gracias por vivir estas aventuras conmigo, amor. Me sentí como pez en el agua, como león en su sabana o como pingüino en el Polo Norte. ¡Y hablando de pingüinos! No me puedo olvidar de nuestros causas, que estaban por ahí bien coquetos nadando y haciendo de las suyas. JAJAJAJA. Definitivamente, aquel día estuvo lleno de pequeños momentos que hicieron que el paseo fuera muchísimo más especial. Quizá no nos dimos cuenta en ese instante, pero estábamos construyendo una de esas memorias que, con el paso del tiempo, terminarían teniendo un valor enorme para nosotros.",
+        "Nos tomamos muchísimas fotografías y me encanta saber que no solamente quedaron guardadas en la memoria de mi celular, sino también en esa memoria que llevo conmigo y a la que puedo regresar cada vez que quiero sonreír. A veces pienso en lo curioso que es tomar una fotografía: uno solamente busca conservar una imagen de determinado momento, pero termina guardando muchísimo más que eso. Guarda las emociones, las risas, las miradas, las conversaciones y hasta esas sensaciones que parecían tan pequeñas mientras sucedían. Cuando vuelvo a ver nuestras fotografías, no solamente veo a dos personas visitando un zoológico; me veo a tu lado, disfrutando de una etapa tan bonita de nuestra historia y sintiéndome cada vez más feliz de tenerte conmigo.",
+        "Realmente me hace muy feliz estar a tu lado, compartir estas experiencias y sentir esa tranquilidad tan bonita de saber que tengo a una persona maravillosa acompañándome. Me encanta que podamos disfrutar de cosas tan sencillas, emocionarnos por los mismos detalles y convertir una salida cualquiera en un recuerdo que terminamos atesorando durante muchísimo tiempo. Gracias por hacerme feliz compartiendo conmigo cosas que son importantes para mí, como lo fue aquella visita al Parque de las Leyendas. Quizá para otras personas solamente haya sido una tarde recorriendo un zoológico, pero para mí significó muchísimo más. Fue una de esas oportunidades en las que pude compartir una parte de mí contigo, dejar salir a ese Sebitas que se emocionaba con los animales y sentir que podía disfrutar de esas pequeñas cosas de la infancia nuevamente, pero esta vez de tu mano.",
+        "Y ¿sabes qué es lo que más me emociona? Que todavía nos quedan muchísimas aventuras por vivir. Me encantaría visitar muchos más parques contigo, conocer nuevos animales, descubrir lugares que nunca imaginamos y seguir llenando nuestras propias leyendas. Me ilusiona pensar que algún día podremos visitar zoológicos de otros países, tomarnos fotografías con animales que hoy solamente conocemos por internet y recordar con una sonrisa que todo comenzó con aquella visita al Parque de las Leyendas. Quiero seguir descubriendo el mundo contigo, tener nuevas anécdotas que contar y acumular tantas fotografías que algún día no sepamos por cuál empezar cuando queramos recordar todo lo que hemos vivido. Estoy convencido de que nos esperan experiencias maravillosas y me hace muy feliz imaginar que podremos vivirlas juntos.",
+        "Porque, al final, creo que eso es lo que más me gusta de nosotros: que no necesitamos hacer algo extraordinario para ser felices. A veces basta con una salida al zoológico, una fotografía de un monito aliancista, unos pingüinos nadando o una ocurrencia de Sebitas para terminar con el corazón lleno de felicidad. Y espero que nunca perdamos esa capacidad de sorprendernos, de emocionarnos por las pequeñas cosas y de seguir encontrando motivos para disfrutar de nuestra compañía. Quiero que sigamos siendo esos dos enamorados que se animan a descubrir lugares, que se ríen de sus propias ocurrencias y que encuentran en cada experiencia una nueva razón para quererse.",
+        "Sin más que agregar, mi amor, espero que hayas disfrutado tanto aquel día como yo. Y antes de terminar, quiero adelantarte algo sobre tu siguiente cupón: es algo que debes tener muchísimo cuidado al comer, ¿sí? JAJAJAJA.",
+        "Te amo muchísimo, mi amor. Gracias por ser esa enamorada tan increíble, por acompañarme en mis ocurrencias y por hacer que hasta las aventuras más sencillas se conviertan en recuerdos inolvidables. Qué bonito es vivir todo esto contigo y qué ilusión me hace pensar en todas las leyendas que todavía nos quedan por escribir.",
+      ],
+      closing: "Con mucho amor,",
+      signature: "Tu Sebastián ❤️",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        caption: "En el Parque de las Leyendas.",
+        photos: [
+          {
+            path: "dia-05/dia-05-foto.jpg",
+            alt: "Los dos juntos en el Parque de las Leyendas.",
+            width: 960,
+            height: 1280,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "cherry-drops",
+      },
+    ],
+  };
+}
+
+/** Día 6: los karts, la foto con cascos y la sesión de masajes. */
+function cartaSeis(letter: string, title: string): Surprise {
+  return {
+    id: "dia-06",
+    day: 6,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amor:",
+      paragraphs: [
+        "Cuando te pienso y te miro, no solamente veo lo bonita que es la vida contigo, sino también lo hermosos que son tus ojos y esa sonrisa que tanto me encanta. A veces me gustaría que pudieras verte a través de mis ojos, aunque fuera por un ratito, para que entiendas lo linda que eres y todo lo bonito que encuentro en ti. Quizá así podrías comprender un poquito mejor por qué me gusta tanto mirarte y por qué, cada vez que te tengo cerca, me siento tan afortunado de tenerte en mi vida.",
+        "Creo que una de las principales razones por las que estaba tan seguro de lo que sentía por ti fue que me cautivaste desde el principio. Me encantaba tu sonrisa, tan natural, y tus ojos, que siempre me han parecido dos luceros. Desde entonces supe que quería vivir muchísimas cosas contigo. Y qué curioso es pensar en todas las pequeñas decisiones que fui tomando por ti, desde aquella vez que cambié mi contraseña para poner tu nombre, hasta cuando compré mis pasajes a Cajamarca sin pensarlo demasiado. Son cosas que quizá parecen sencillas, pero que para mí significan mucho, porque demuestran las ganas que siempre he tenido de compartir experiencias contigo. Lo nuestro es único, mágico y también bastante chistoso, JAJAJA. Y creo que justamente eso me encanta tanto de nuestra relación.",
+        "Me gusta muchísimo cómo nos reímos juntos y cómo podemos pasar tanto tiempo conversando sin darnos cuenta de lo rápido que pasan las horas. Cuando estoy contigo, los problemas parecen hacer menos ruido y mi atención termina estando en lo bonito que es compartir ese momento a tu lado. Me encanta escucharte, mirarte, conversar contigo y hasta quedarme hablando de cualquier tontería. Nunca me cansaré de decirte que te amo ni de demostrarte lo importante que es nuestra relación para mí. Quiero seguir cuidando lo que tenemos, escucharte cuando necesites hablar, acompañarte cuando las cosas no salgan como esperamos y seguir encontrando motivos para estar juntos.",
+        "Estaría toda la tarde hablando de tu belleza, pero esa no es la única cosa que me enamoró de ti. También me encanta la persona que eres y todas las capacidades que tienes. Eres una chica inteligente, hábil y capaz de conseguir muchísimas cosas. Me gusta que seas tan directa y precisa cuando expresas lo que piensas, que analices las situaciones y que tengas una opinión propia sobre las cosas. A veces eres bastante calculadora, JAJAJA, pero también admiro que defiendas tus ideas y que no te dejes llevar fácilmente por lo que dicen los demás. Tienes tu propia manera de pensar, cuestionas las cosas y sacas tus propias conclusiones. Me gusta escucharte cuando defiendes tu postura y ver esa seguridad que tienes en lo que piensas. Son detalles que quizás no te digo todos los días, pero que admiro muchísimo de ti y que también forman parte de todo lo que me enamora.",
+        "Me gustaría caminar de tu mano por todas las calles que se nos crucen en el camino. Quiero conocer muchísimos lugares contigo, compartir nuevas experiencias y también aprender a resolver todos los problemas que puedan aparecer. Sé que no todo será siempre bonito ni que todos los días serán perfectos, pero me gusta saber que tengo a alguien como tú a mi lado. Tengo una buena compañera, una buena amiga y una enamorada maravillosa. Alguien con quien puedo conversar de cualquier cosa, compartir mis ocurrencias y sentirme tranquilo. Me hace mucha ilusión pensar en todo lo que todavía nos falta vivir y saber que quiero seguir haciéndolo contigo.",
+        "Quise hacer esta carta un poquito más chistosa, pero terminé recordando que los chistes más graciosos son los tuyos. JAJAJAJA. Está claro que no soy el más chistoso de los dos, aunque sí puedo decir que soy quien más te hace enojar. Y no voy a negar que me encanta verte hacer tus berrinches, aunque después me den unas ganas enormes de hacer que se te pase el enojo. Me gusta molestarte, verte renegar y luego querer consentirte para que vuelvas a sonreír. Si pudiera, te bajaría el cielo y las estrellas con tal de verte feliz. Aunque también debo admitir que a veces soy yo quien provoca esos enojitos. JAJAJA.",
+        "También me encanta que seas tan especial con las comidas. Me gusta conocer tus gustos, saber qué cosas te gustan y cuáles son esas comidas que siempre disfrutas. Porque justamente son esas las que me encantaría invitarte y compartir contigo. Quiero seguir descubriendo tus antojitos y tener muchas más salidas en las que podamos disfrutar de algo rico juntos. De la misma manera, me gusta que seas tan cuidadosa con tus cosas y con todo lo que consideras importante. Y quiero que sepas que yo también seré muy cuidadoso contigo, con tus sentimientos y con todas esas pequeñas cosas que forman parte de ti. Me importa verte feliz y quiero que siempre puedas sentirte querida y acompañada a mi lado.",
+        "Y ahora quiero contarte algo que seguramente te sacará una sonrisa: me encanta verte dar esos saltitos cada vez que me abres la puerta de tu casita. No sé si te das cuenta de lo mucho que me gusta ese momento, pero siempre me hace muy feliz verte tan emocionada cuando llego. Es uno de esos detalles que quizás parecen pequeñitos, pero que se me quedan grabados. A veces basta con recordar tu carita y esos saltitos para que yo también termine sonriendo. Me encanta saber que alguien se alegra tanto de verme y, sobre todo, me encanta ser yo quien provoca esa emoción en ti.",
+        "Y es que, amor, hay tantas cosas tuyas que me hacen feliz que podría pasarme muchísimo tiempo escribiendo sobre ellas. Me gusta tu sonrisa, tu manera de pensar, tus ocurrencias, tus berrinches, tus gustos tan particulares y hasta esas pequeñas costumbres que ya conozco tan bien. Me gusta descubrir nuevas cosas de ti y sentir que, aunque llevemos tiempo juntos, todavía tenemos muchísimo por compartir. No quiero dejar de conocerte, de sorprenderte ni de encontrar nuevas razones para enamorarme de ti.",
+        "Espero que sigamos teniendo muchas más aventuras, que podamos visitar nuevos lugares, probar comidas diferentes, reírnos de nuestras ocurrencias y guardar fotografías de cada experiencia. Y aunque esta vez nos haya tocado subirnos a unos karts y compartir la emoción de ir a toda velocidad, quiero que sepas que lo que más disfruto no es la velocidad ni la carrera, sino tenerte conmigo para vivirlo. Porque cualquier actividad se vuelve mucho más bonita cuando puedo compartirla contigo.",
+        "Te amo muchísimo, mi amor. Gracias por ser esa chica tan maravillosa, por acompañarme en mis ocurrencias y por hacerme tan feliz con esos pequeños detalles que quizás ni siquiera imaginas cuánto significan para mí. Quiero seguir recorriendo muchísimos caminos contigo, siempre de tu mano y con las mismas ganas de seguir viviendo nuevas aventuras.",
+      ],
+      closing: "Con todo mi amor,",
+      signature: "Tu Sebastián ❤️",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        caption: "A toda velocidad, contigo.",
+        photos: [
+          {
+            path: "dia-06/dia-06-foto.jpg",
+            alt: "Los dos con cascos rojos y negros, listos para los karts.",
+            width: 2316,
+            height: 3088,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "sesion-masajes",
+      },
+    ],
+  };
+}
+
+/** Día 7: el maki destruido, la foto de Festín y el combo con Inca Kola Zero. */
+function cartaSiete(letter: string, title: string): Surprise {
+  return {
+    id: "dia-07",
+    day: 7,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amor:",
+      paragraphs: [
+        "Sin ninguna duda, esta carta tenía que estar aquí. Y es que aquel día desbloqueé una nueva inseguridad: agarrar los makis con los palitos mientras tú me estabas mirando. JAJAJAJA. Lo curioso es que no era falta de habilidad, sino puro nerviosismo. Me ponía nervioso que el maki se desarmara, que no pudiera agarrarlo bien y, sobre todo, que tú estuvieras viendo cada uno de mis intentos. Creo que era una sensación bastante parecida a la que tenía cuando recién empezaba a dirigirte la palabra o cuando todavía me costaba un poquito mirarte directamente a los ojos. Y mira cómo son las cosas, amor, porque a día de hoy todavía consigues ponerme nervioso con esa mirada tan bonita que tienes.",
+        "Sin darnos cuenta, creo que ya estamos sosteniendo parte de la economía de Iro Sushi, Festín y hasta de las gomitas Starburst. JAJAJA. Definitivamente, se han convertido en algunos de nuestros favoritos de este año y todavía tenemos muchísimas experiencias que relacionar con ellos. Me encanta que tengamos esos lugares y antojitos que, con solo mencionarlos, nos hagan recordar alguna salida, una conversación o algún momento que vivimos juntos. Son esas pequeñas cosas que terminan convirtiéndose en parte de nuestra historia y que seguramente seguiremos disfrutando durante muchísimo tiempo.",
+        "Y hablando de comidas, hay algo que todavía me sorprende: ¡ahora me encantan las hamburguesas! No te voy a mentir, las primeras veces que comía una tenía que acostumbrarme a su sabor y a sus texturas. JAJAJA. No me gustaba el queso, tampoco era fan de las hamburguesas y mucho menos me llamaba la atención el sabor del pan. Pero poco a poco, al compartirlas contigo y ver cuánto te gustaban, fui descubriendo un gusto que jamás imaginé tener. Me empezó a gustar tanto que llegó un momento en el que prefería una hamburguesa antes que un chifa. ¡Y eso que antes habría elegido el chifa sin pensarlo dos veces!",
+        "Me acuerdo perfectamente de haberte dicho que, en nuestra boda, Festín estaría repartiendo hamburguesas. JAJAJAJA. Imagínate qué ocurrencias las mías. Aunque, pensándolo mejor, ¿por qué tendríamos que elegir solamente uno? Podemos tomar un poquito de cada mundo y tener tanto chifa como hamburguesas. Lo importante es que no falte aquello que nos gusta y, por supuesto, que podamos disfrutarlo juntos. Me emociona pensar en esas pequeñas conversaciones que empiezan hablando de comida y terminan imaginando cosas que algún día nos gustaría vivir.",
+        "Y pensar que todo esto tuvo como protagonista inicial a un maki destruido. JAJAJAJA. ¡Qué vergüenza! En aquel momento quería hacer un hueco en la tierra y pedirle que me tragara. No sabía si seguir intentando agarrarlo, hacer como si nada hubiera pasado o simplemente aceptar mi derrota frente a los palitos. Poco a poco he ido mejorando y, por suerte, ya no suelen ocurrir esos eventos desafortunados. Aunque, si vuelve a pasar, claramente la culpa será de la composición del maki y no de mi destreza. Hay que saber defender el honor de uno, amor. JAJAJA.",
+        "Pero ¿sabes qué? Iro Sushi terminó convirtiéndose en mucho más que un restaurante de makis para nosotros. Es uno de esos lugares que siempre me llevan de regreso a nuestra primera cita, a ese momento en el que todavía estábamos descubriendo cómo era compartir tiempo juntos y en el que cada pequeño detalle tenía algo especial. Volvería mil y una veces a aquel día, incluso sabiendo que terminaría destruyendo mi maki frente a ti. Porque ahora sé todo lo que vino después, todas las experiencias que hemos compartido y lo bonito que ha sido seguir construyendo nuestra historia. Si tuviera que repetir aquel momento para volver a vivir todo lo que tenemos hoy, lo haría sin pensarlo.",
+        "Y si hablamos de descubrimientos culinarios, tampoco podemos dejar de lado nuestra investigación sobre las hamburguesas. JAJAJAJA. Creo que fuimos tan críticos con ellas que terminamos destronando por completo a Big Boy con su gran competidor: Festín. Y es que, amor, hay un abismo de diferencia entre una hamburguesa y otra. Sus papas, su carne, su queso... ¡Increíble que a estas alturas de mi vida esté hablando con tanta seriedad sobre las características de una hamburguesa! JAJAJA. A veces me siento como Remy, la ratita de Ratatouille, cuando combinó el queso con la fresa y descubrió un mundo completamente nuevo de sabores. Y es que algo parecido me ha pasado contigo: he comenzado a disfrutar de cosas que antes ni siquiera me habría animado a probar.",
+        "Me encanta que podamos compartir esos gustos, descubrir nuevos lugares y hasta debatir sobre cuál hamburguesa es mejor. Me gusta que tengamos nuestros favoritos, que podamos volver una y otra vez a los mismos restaurantes y que, incluso cuando probamos algo nuevo, tengamos esa emoción de descubrir juntos si nos gustará o no. Son experiencias sencillas, pero para mí tienen muchísimo valor porque las estoy viviendo contigo.",
+        "Y creo que eso es algo que quiero agradecerte, amor. Desde que llegaste a mi vida, he descubierto muchísimas cosas nuevas, no solamente de comida, sino también de mí mismo. Me has animado a probar, conocer y disfrutar experiencias que probablemente nunca habría buscado por mi cuenta. Me encanta que podamos compartir nuestros gustos, que tú me enseñes los tuyos y que yo también pueda llevarte a descubrir los míos. Al final, no se trata solamente de aprender a comer hamburguesas o encontrar nuestro restaurante favorito, sino de tener a alguien con quien disfrutar todas esas pequeñas cosas.",
+        "Así que, si algún día volvemos a Iro Sushi y se me destruye otro maki, ya sabes que probablemente me pondré nervioso otra vez. Y si terminamos en Festín, seguramente volveré a hablarte de lo buenas que son sus hamburguesas. Porque quiero seguir teniendo esas conversaciones contigo, seguir descubriendo nuevos antojitos y encontrar muchísimos más lugares que podamos hacer nuestros.",
+        "Te amo muchísimo, mi amor. Y gracias por enseñarme que hay muchísimos buenos gustos en la vida que todavía me faltaba descubrir. Aunque, entre nosotros, creo que mi mejor descubrimiento has sido tú.",
+      ],
+      closing: "Con todo mi amor,",
+      signature: "Tu Sebastián ❤️",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        caption: "Esta foto solo era para nosotros porque sabía que iba a terminar acá.",
+        photos: [
+          {
+            path: "dia-07/dia-07-foto.jpg",
+            alt: "Hamburguesas y papas de Festín sobre la cama, junto a la caja negra.",
+            width: 960,
+            height: 1280,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "combo-festin",
       },
     ],
   };

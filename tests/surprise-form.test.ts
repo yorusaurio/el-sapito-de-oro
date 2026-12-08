@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSurpriseContent, parseSurpriseExtras } from "@/lib/admin/surprise-form";
+import { mergePreservedExtras, parseSurpriseContent, parseSurpriseExtras } from "@/lib/admin/surprise-form";
 
 describe("parseSurpriseContent", () => {
   it("arma una carta desde campos de formulario", () => {
@@ -36,5 +36,24 @@ describe("parseSurpriseContent", () => {
       },
     ]);
     expect(parseSurpriseExtras("cupon", form)).toEqual([]);
+  });
+
+  it("conserva las fotos al volver a guardar el cupón", () => {
+    const photos = {
+      kind: "fotos" as const,
+      caption: "Esta foto solo era para nosotros porque sabía que iba a terminar acá.",
+      photos: [
+        {
+          path: "dia-07/dia-07-foto.jpg",
+          alt: "Hamburguesas y papas de Festín sobre la cama, junto a la caja negra.",
+          width: 960,
+          height: 1280,
+        },
+      ],
+    };
+    expect(mergePreservedExtras([photos, { kind: "regalo", giftId: "combo-festin" }], [{ kind: "regalo", giftId: "combo-festin" }])).toEqual([
+      photos,
+      { kind: "regalo", giftId: "combo-festin" },
+    ]);
   });
 });
