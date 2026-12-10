@@ -7,7 +7,9 @@ import { AudioPlayer } from "@/components/media/audio-player";
 import { PhotoGallery } from "@/components/media/photo-gallery";
 import { VideoGateProvider } from "@/components/media/video-gate";
 import { VideoPlayer } from "@/components/media/video-player";
+import { LetterBook } from "@/components/surprises/letter-book";
 import type { BlockView } from "@/domain/views";
+import { letterReadsAsBook } from "@/lib/letter-pages";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
@@ -28,23 +30,50 @@ export function SurpriseBlocks({
   const hasVideo = blocks.some((block) => block.kind === "video");
   const hasGift = blocks.some((block) => block.kind === "regalo");
   const gateId = hasVideo && hasGift ? videoGateId : null;
+  const bookAt = chapters
+    ? -1
+    : blocks.findIndex((block) => block.kind === "carta" && letterReadsAsBook(block));
+  const book = bookAt >= 0 && blocks[bookAt]?.kind === "carta" ? blocks[bookAt] : null;
+  const afterBook = book ? blocks.slice(bookAt + 1) : [];
+  const bookPhoto = book ? photoForBook(afterBook) : null;
+  const bookTail = afterBook.filter((block) => block.kind !== "fotos");
 
   return (
     <VideoGateProvider gateId={gateId} catchPhrase={videoGateCatch}>
       <div className="space-y-12">
-        {blocks.map((block, index) => (
-          <section key={index} aria-label={chapters ? `Capítulo ${ROMAN[index] ?? index + 1}` : undefined}>
-            {chapters && blocks.length > 1 ? (
-              <p className="versalitas mb-5 text-center text-frambuesa" aria-hidden>
-                {ROMAN[index] ?? index + 1}
-              </p>
-            ) : null}
-            <Block block={block} />
-          </section>
-        ))}
+        {book ? (
+          <>
+            {blocks.slice(0, bookAt).map((block, index) => (
+              <Block key={index} block={block} />
+            ))}
+            <LetterBook letter={book} photo={bookPhoto}>
+              {bookTail.map((block, index) => (
+                <Block key={index} block={block} />
+              ))}
+            </LetterBook>
+          </>
+        ) : (
+          blocks.map((block, index) => (
+            <section key={index} aria-label={chapters ? `Capítulo ${ROMAN[index] ?? index + 1}` : undefined}>
+              {chapters && blocks.length > 1 ? (
+                <p className="versalitas mb-5 text-center text-frambuesa" aria-hidden>
+                  {ROMAN[index] ?? index + 1}
+                </p>
+              ) : null}
+              <Block block={block} />
+            </section>
+          ))
+        )}
       </div>
     </VideoGateProvider>
   );
+}
+
+function photoForBook(tail: BlockView[]): { src: string | null; alt: string } | null {
+  const fotos = tail.find((block): block is Extract<BlockView, { kind: "fotos" }> => block.kind === "fotos");
+  const first = fotos?.photos[0];
+  if (!first) return null;
+  return { src: first.src, alt: first.alt };
 }
 
 function Block({ block }: { block: BlockView }) {

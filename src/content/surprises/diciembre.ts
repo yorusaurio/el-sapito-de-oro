@@ -16,6 +16,9 @@ export const DECEMBER_SURPRISES: readonly Surprise[] = TITULOS_PRELIMINARES.filt
   if (entry.day === 5) return cartaCinco(entry.letter, entry.title);
   if (entry.day === 6) return cartaSeis(entry.letter, entry.title);
   if (entry.day === 7) return cartaSiete(entry.letter, entry.title);
+  if (entry.day === 8) return cartaOcho(entry.letter, entry.title);
+  if (entry.day === 9) return cartaNueve(entry.letter, entry.title);
+  if (entry.day === 10) return cartaDiez(entry.letter, entry.title);
   return pendiente(entry.day, entry.letter, entry.title);
 });
 
@@ -324,6 +327,148 @@ function cartaSiete(letter: string, title: string): Surprise {
       {
         kind: "regalo",
         giftId: "combo-festin",
+      },
+    ],
+  };
+}
+
+/** Día 8: el cine, la foto en la butaca y la entrada Prime con Combo Black. */
+function cartaOcho(letter: string, title: string): Surprise {
+  return {
+    id: "dia-08",
+    day: 8,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, amorcito:",
+      paragraphs: [
+        "Aún recuerdo las primeras veces que íbamos al cine. Para mí nunca había sido un buen plan, porque no puedo permanecer tanto tiempo quieto y, llegado cierto punto, dejaba de disfrutar las películas porque no conseguía engancharme con ellas. Pero cuando comenzamos a ver películas juntos y empezaste a taparme la boca durante varias de ellas, poco a poco fui agarrándole el gusto. JAJAJA. Aprendí a disfrutarlas contigo porque sé cuánto te encanta ir al cine.",
+        "Gracias a ti estoy actualizado con la cartelera y ya no hay película que se nos escape. Si tenemos un tiempito libre, nos damos un saltito y aprovechamos para ver alguna. Me encanta cuando hacemos nuestras críticas constructivas después de cada película, caminando por toda la 2 de Mayo, mientras cada uno explica lo bueno y lo malo de lo que acabamos de ver. De verdad, no cambiaría esos momentos por nada del mundo.",
+        "Así como sucede con Iro Sushi, creo que también estamos moviendo la economía de Cinemark y Cineplanet. JAJAJA. Y no solamente en Lima, sino también en Cajamarca, donde tuvimos la oportunidad de ir a ver la película de Michael Jackson. Me encanta saber que, sin importar dónde estemos, siempre podemos encontrar un buen plan si se trata de ir al cine contigo. Gracias por convertirte en mi compañera cinéfila y por ayudarme a descubrir este mundo tan extenso de películas.",
+        "Como olvidar cuando entrábamos a las salas de Cinemark con nuestra cancha de Cineplanet y tú te morías de pena. JAJAJAJA. Siempre he sido una persona sin vergüenza, pero no te voy a mentir, hasta a mí me daba un poquito de pena hacer esa jugada. Aunque, con el pasar del tiempo, ya no tuve tantos conflictos para hacerlo porque nos dimos cuenta de que no éramos los únicos. Poco a poco hemos ido descubriendo nuestros propios life hacks para disfrutar mejor nuestras visitas a los diferentes cines y, de paso, ahorrarnos un par de soles en el camino. JAJAJA. Quién diría que terminaríamos convirtiéndonos en expertos en aprovechar nuestras salidas al cine.",
+        "También quiero pedirte que tengas un poquito de paciencia conmigo cuando me hablas de diferentes sagas o películas que te encantan. Y es que, amorcito, durante mi infancia no vi tantas películas como quizá tú. Yo estaba más ocupado jugando con mis carritos e inventándome mil historias con ellos. JAJAJA. Pero me encantaría que me pongas al día, que veamos todas esas sagas que tanto te gustan y que compartamos las series que tienes pendientes. Quiero entender cada referencia de tus chistes, reconocer los personajes de los que me hablas y no quedarme ajeno a tus carcajadas cuando recuerdas alguna escena. Me hace ilusión conocer también esa parte de ti y descubrir todas esas historias que tanto disfrutas.",
+        "Aún recuerdo aquella vez que fuimos a ver películas con tu familia y me comentaste que a tu mamá no le gustaba que hablaran durante la función. ¡Fue el momento en el que más calladito he estado en todo el cine! JAJAJAJA. Increíble.",
+        "También me acuerdo del miedo que tenía al principio de ver películas con tu familia. Todos reuniditos, compartiendo una salida familiar. ¡Qué lindo! JAJAJA. Me encanta poder compartir esos momentos con ustedes. Llegó un punto en el que terminamos un poquito sobreestimulados de tantas salidas, pero fue muy bonito mientras duró. Jejeje.",
+        "Y ahora no solamente disfrutamos de nuestra clásica cancha, sino que también hemos alcanzado la gloria con el Combo Yo (Black), sus nachos y, más recientemente, su choripán. ¡Quién diría que terminaríamos teniendo tantos favoritos para nuestras visitas al cine!",
+        "Te amo muchísimo, mi amor. Quiero llenarme de sabiduría cinematográfica contigo, aprenderme todas esas referencias y descubrir muchísimas historias a tu lado. Pero no tenemos que apresurarnos, porque sé que tenemos una vida muy larga por delante para ver todas las películas y series que se nos antojen. ❤️",
+      ],
+    },
+    extras: [
+      {
+        kind: "fotos",
+        caption: "¡Y es que no podía faltar algo que te encanta demasiado en el mes de tu cumpleaños!",
+        photos: [
+          {
+            path: "dia-08/dia-08-foto.jpg",
+            alt: "En la butaca del cine, con lentes y polera blanca.",
+            width: 3120,
+            height: 4160,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "entrada-plus-ultra",
+      },
+    ],
+  };
+}
+
+/** Día 9: la Inca Kola Zero, la foto con la Barbie y el cupón de la colección. */
+function cartaNueve(letter: string, title: string): Surprise {
+  return {
+    id: "dia-09",
+    day: 9,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amorcito:",
+      paragraphs: [
+        "Cuando veo una Inca Kola Zero por algún lugar, inevitablemente me acuerdo de ti. Y es que resulta bastante curioso pensar que, antes de conocerte, prácticamente no sabía de su existencia. Si alguna vez llegué a tomarla, seguramente fue porque se habían confundido con mi pedido y me habían enviado la versión Zero por error. JAJAJA. Pero mira cómo cambian las cosas, porque ahora la prefiero incluso antes que la normal. Tiene menos azúcar, aporta menos calorías y, además, se ha convertido en una de esas pequeñas cosas que siempre terminan acompañándonos.",
+        "Me gusta mucho darme cuenta de cómo mi vida ha ido cambiando para bien desde que estamos juntos. Antes no prestaba demasiada atención a las calorías que consumía y tampoco tenía mucho cuidado con el equilibrio de mis comidas. Sin embargo, contigo he ido aprendiendo a prestar más atención a esos detalles y me gusta muchísimo la manera en la que nos comunicamos para organizar nuestras comidas, elegir qué vamos a pedir y encontrar opciones que disfrutemos juntos. Me encanta que podamos compartir también esta parte de nuestra vida y que, sin darnos cuenta, vayamos adoptando pequeñas costumbres que terminan siendo nuestras.",
+        "Si te das cuenta, nuestra Inca Kola Zero ha estado presente en diferentes etapas y momentos de nuestra relación. Es curioso cómo algo tan sencillo puede terminar acompañándonos en tantas ocasiones. Aunque debo admitir que a veces me olvido de servirte y terminas haciéndolo tú misma. JAJAJA. Pero eso no significa que haya perdido mis ganas de atenderte y tener esos pequeños detalles contigo. Todavía conservo ese caballerismo y esas ganas de consentirte, aunque a veces necesite que me recuerdes algunas cositas.",
+        "Y hablando de detalles, hay algo que quiero decirte. Me encanta escucharte y conocer todo aquello que tienes para contarme. Sé que hemos tenido días complicados en los que no te has sentido escuchada como merecías, y es algo que realmente quiero mejorar. Me gustaría que cada cosa que quieras contarme tenga un espacio en mi mente, que recuerde tus historias, tus gustos, tus ocurrencias y hasta esos pequeños comentarios que haces sin imaginar que para mí pueden ser importantes. Quiero que sientas que puedes contarme cualquier cosa y que siempre voy a tener interés en escucharte.",
+        "De hecho, una de las razones por las que comencé a escribir fue precisamente esa: quería encontrar una manera de recordar cada detalle que me ibas contando. ¿Te acuerdas de aquella primera salida en la que iba en el taxi apuntando cosas en mis notas? JAJAJA. Me parece increíble recordarlo porque estaba anotando absolutamente todo lo que podía descubrir de ti. Tenía muchísimas ganas de conocerte más allá de lo que ya éramos como amigos. Quería saber qué te gustaba, qué cosas te hacían feliz, cuáles eran tus preferencias y todos esos pequeños detalles que me permitieran conocerte cada vez mejor.",
+        "Y aunque a veces mi memoria siga jugándome malas pasadas, todavía regreso a esos apuntes para refrescar algunos detalles sobre ti. Me gusta volver a leerlos, encontrar cosas que me habías contado y recordar por qué en su momento me parecieron tan importantes como para anotarlas. Quizá no siempre consiga recordarlo todo, pero quiero seguir haciendo ese esfuerzo porque me importa muchísimo conocerte y hacerte feliz. No quiero que tengas que contarme las mismas cosas una y otra vez para sentir que te presto atención. Quiero seguir aprendiendo de ti, incluso de aquellas pequeñas cosas que quizás ni tú consideras importantes.",
+        "Al final, amorcito, creo que nuestra Inca Kola Zero representa un poquito todo eso. Una costumbre que adopté contigo, un gusto que descubrí a tu lado y un pequeño recordatorio de todas esas cosas que hemos ido compartiendo. Me encanta que existan detalles tan sencillos que puedan transportarme directamente a ti y que, sin necesidad de hacer algo extraordinario, consigan sacarme una sonrisa.",
+        "Te amo muchísimo, mi amor. Quiero seguir conociéndote, escuchándote y aprendiendo de todas esas pequeñas cosas que te hacen ser tú. Y espero que, cada vez que veas una Inca Kola Zero, también te acuerdes de tu amorcito. ❤️",
+      ],
+      closing: "Con todo mi cariño,",
+      signature: "Tu Sebastián ❤️",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-09/dia-09-foto.jpg",
+            alt: "Con la Barbie rubia y su maletín rosa, junto a la casita de mascotas.",
+            width: 3120,
+            height: 4160,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "barbie-poder-estilo",
+      },
+    ],
+  };
+}
+
+/** Día 10: los parques, la foto con las rosas y el cuadro de cuando eran pequeños. */
+function cartaDiez(letter: string, title: string): Surprise {
+  return {
+    id: "dia-10",
+    day: 10,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      paragraphs: [
+        "Existe una pregunta que, a mi parecer, debería hacerse toda persona antes de decidir compartir su vida con alguien: ¿serías capaz de conversar con esta persona hasta el último de tus días? No me refiero a tener siempre algo interesante que contar, ni a encontrar palabras extraordinarias para llenar los silencios. Me refiero a esa capacidad tan peculiar de encontrar refugio en una conversación, de querer escuchar incluso aquello que ya has escuchado mil veces y de descubrir, en la voz de alguien, un lugar al que siempre deseas regresar.",
+        "Nietzsche, con aquella lucidez que a veces parece adelantarse a los sentimientos de quienes lo leen, escribió: «Al entrar en el matrimonio hay que hacerse esta pregunta: ¿crees que podrás conversar con gusto con esta mujer hasta la vejez? Todo lo demás en el matrimonio es transitorio, pero la mayor parte del tiempo de la convivencia pertenece a la conversación».",
+        "Y qué razón tenía.",
+        "El matrimonio todavía pertenece a ese capítulo de nuestras vidas que aguardamos con cierta distancia, uno de esos futuros que contemplamos sin apresurarnos a alcanzar. Sin embargo, hay preguntas que no necesitan esperar tantos años para encontrar respuesta. Si me preguntaran hoy con quién quisiera conversar cuando el tiempo haya comenzado a dibujar sus primeras arrugas sobre nuestros rostros, respondería tu nombre sin necesidad de pensarlo. Porque eres tú, amor mío, con quien quisiera agotar las horas, compartir mis pensamientos más insignificantes y discutir sobre aquellas cosas que probablemente no tengan importancia para nadie más. Eres tú con quien quisiera descubrir qué nos depara la vida y a quien quisiera contarle, una y otra vez, cómo nos fue durante el día.",
+        "Desde aquel tres de marzo de dos mil dieciocho, mis pensamientos comenzaron a imaginar futuros en los que estabas presente. He descubierto que hay sueños que no necesitan de grandes escenarios para volverse extraordinarios. A veces, basta con imaginar dos personas sentadas en una banca, compartiendo una tarde cualquiera, mientras el mundo continúa su marcha indiferente a la pequeña felicidad que ocurre entre ellas.",
+        "Y pienso en nuestros parques.",
+        "El Parque de las Américas, el Parque Mariscal Ramón Castilla, el Parque El Olivar... Son lugares que quizás para muchas personas no tengan nada de especial, pero que para nosotros guardan recuerdos que difícilmente podrían repetirse de la misma manera en otro sitio. Cada uno representa una etapa, una conversación o alguna de esas pequeñas decisiones que, sin saberlo, terminarían marcando nuestra historia.",
+        "Recuerdo particularmente aquella vez en la que te propuse que nos conociéramos más en el Parque de las Américas. No recibí precisamente las respuestas que esperaba escuchar, pues venías de afrontar tu tesis y querías dedicarle todo tu potencial, entregar lo mejor de ti y cumplir con aquella responsabilidad que tanto significaba para ti. Y lo comprendí. Decidí tener paciencia, respetar tus tiempos y aprovechar las pocas oportunidades que teníamos para encontrarnos. A veces, nuestras visitas eran tan breves que apenas alcanzábamos a compartir cinco minutos, pero ¿sabes algo? Para mí eran suficientes. Me bastaba con poder contemplar lo hermosa que era tu sonrisa, perderme un instante en tus ojos o simplemente escucharte hablar. Tu voz, por cierto, siempre ha sido un plus que podría escuchar desde que despierto hasta que me voy a dormir. Quizás para ti fueran encuentros demasiado cortos, pero yo regresaba de ellos con la felicidad de haberte visto, y eso tenía un valor enorme para mí.",
+        "Recuerdo también aquellas conversaciones en las que nos entreteníamos descubriendo la compatibilidad de nuestros signos del zodiaco. Y quizás los astros también intentaban darnos algunas señas de lo que nos esperaba. Entre una característica y otra, aparecía la posibilidad de que fuéramos dos personas propensas a tener discusiones bastante densas, aunque también se nos hablaba de cómo la comunicación podía ayudarnos a superar nuestras diferencias. No sé cuánto crédito debamos darle a los astros, pero resulta curioso pensar en cuánto de aquello terminaría formando parte de nuestra historia.",
+        "También recuerdo aquella vez en la que te pedí que fueras mi enamorada. ¡Qué misterioso andaba yo por aquellos días! Había organizado cada detalle con la ilusión de hacer de aquella ocasión algo mágico: las rosas, la vestimenta, la dedicatoria y hasta esos pequeños preparativos que guardaba en secreto. Y, sin embargo, detrás de tanta planificación, había una incertidumbre enorme: todo aquello podía terminar con un sí o con un no. Pero había algo que tenía muy claro: no iba a permitir que mis miedos ni mi vergüenza hablaran más fuerte que mi corazón. Si quería ser feliz contigo, quería tener el valor de demostrarlo, de gritarlo a los cuatro vientos y de que el mundo entero supiera cuánto deseaba estar a tu lado.",
+        "Lo curioso es que, desde que comenzó aquel día, sentía que algo dentro de mí me decía que tenía que ser ese momento. Que aquel tres de marzo debía atreverme a dar el paso. Las voces de mi cabeza, la manera en que parecían alinearse las circunstancias y cada pequeño acontecimiento de aquella jornada me hacían sentir que todos los caminos conducían a ese parque. Mientras tanto, mi imaginación no dejaba de fabricar escenarios: algunos terminaban maravillosamente bien y otros me recordaban todo lo que podía salir mal. Llegué nervioso, con el corazón acelerado y una mezcla de tensión e ilusión que difícilmente podría describirte. Pero, por encima de cualquier temor, llevaba conmigo la esperanza de escuchar un sí.",
+        "Y sí, amor mío, fue un sí.",
+        "No sé si alguna vez llegarás a comprender lo inmensamente feliz que me hiciste en aquel instante. Después de tantos preparativos, tantas vueltas en mi cabeza y tantas posibilidades imaginadas, terminé frente a la mujer que había elegido para compartir mis días, escuchando la respuesta que tanto había deseado. Me convertiste, en aquel preciso momento, en el hombre más afortunado del mundo. Y hoy, cuando regreso a ese recuerdo, no solamente sonrío por haber recibido aquel sí; también agradezco haber tenido el valor de preguntártelo. Porque, de haber permitido que mis miedos me detuvieran, quizás me habría perdido de una de las historias más bonitas que la vida me ha permitido vivir.",
+        "Y, por supuesto, cómo olvidar aquella ocasión en la que, después de haber ingerido happy brownies, terminamos sentados en una banca, simplemente disfrutando de estar juntos. ¡Qué bonito es recordar que también hemos encontrado la felicidad en momentos tan particulares! A veces, los recuerdos más entrañables no necesitan de grandes acontecimientos; basta con haberlos vivido con la persona indicada.",
+        "Pero hay algo más que he aprendido en todas esas conversaciones y que valoro muchísimo de nosotros: nuestra disposición para hablar incluso cuando las cosas no están bien. Me encanta que podamos abordar aquello que nos incomoda, expresar lo que nos duele y poner sobre la mesa incluso las cosas que quizá nos cueste decir. No porque siempre tengamos las respuestas, sino porque hemos aprendido que escucharnos también es una manera de querernos.",
+        "Me gusta saber que puedo contarte lo que me pasa, pero también quiero que siempre encuentres en mí esa misma disposición. Quiero escuchar tus inquietudes, comprender aquello que te preocupa y darle la importancia que merecen tus palabras, incluso cuando no pensemos de la misma manera. No quiero que nuestras conversaciones sean únicamente un espacio para expresar lo que sentimos, sino también para aprender a comprendernos. Es como si tomáramos todo aquello que nos molesta, lo pusiéramos en un horno y dejáramos que ardiera hasta consumirlo, hasta sentirnos libres de aquello que antes nos pesaba. Y qué bonita sensación es terminar una conversación difícil descubriendo que, lejos de habernos distanciado, hemos conseguido encontrarnos un poquito más.",
+        "Por eso te agradezco, amor mío. Por ser esa persona con quien quiero conversar cuando tenga la cabeza llena de preocupaciones, cuando esté contra el reloj y sienta que la vida comienza a reclamarme respuestas que todavía no tengo. Pero también quiero ser esa persona para ti. Quiero que podamos acompañarnos en nuestras incertidumbres, compartir nuestras cargas y encontrar juntos nuevas maneras de afrontar aquello que se nos presente. No espero que siempre sepamos qué hacer; me basta con saber que tendremos la disposición de escucharnos y buscarlo juntos.",
+        "Realmente, cada parque tiene ese sello de ser nuestro lugar, y me gusta muchísimo que sea así. Me gusta saber que existen espacios en esta ciudad que, con solo volver a visitarlos, pueden devolverme a alguno de nuestros recuerdos. Que una banca cualquiera pueda recordarme una conversación contigo, que un sendero me haga pensar en alguna de nuestras tardes o que simplemente pasar cerca de alguno de ellos me haga sonreír al recordar que allí estuvimos juntos.",
+        "Y espero que todavía nos queden muchísimos por conocer. Que podamos seguir descubriendo lugares, acumulando anécdotas y encontrando nuevas razones para volver a sentarnos juntos. Incluso me gusta imaginar que, cuando seamos mayores, podremos regresar a alguno de ellos y recordar todas estas pequeñas aventuras, quizás riéndonos de lo mucho que hemos cambiado y de todo lo que habremos aprendido durante el camino.",
+        "Porque, al final, no necesito que cada salida sea extraordinaria. Me basta con saber que estoy compartiendo mi tiempo con la persona con quien quiero compartir mi vida. Y si algo deseo es que nunca perdamos esas ganas de conversar, de escucharnos, de resolver nuestras diferencias y de encontrar felicidad en las cosas más sencillas.",
+        "Te amo, mi amor. Ahora y siempre.",
+      ],
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-10/dia-10-foto.jpg",
+            alt: "En el parque de noche, con un ramo de rosas rojas.",
+            width: 960,
+            height: 1280,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "cuadro-pequenos",
       },
     ],
   };
