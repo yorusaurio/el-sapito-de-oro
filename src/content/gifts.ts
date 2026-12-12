@@ -132,4 +132,29 @@ export const GIFTS: readonly Gift[] = [
     availableFromDay: 10,
     placeholder: false,
   },
+  {
+    id: "sanguche-pollo-deluxe",
+    code: "-TZ6VD2AY5TPmJMavXzz",
+    kind: "cupon",
+    title: "Sánguche Pollo Deluxe",
+    description: [
+      "Sánguche Pollo Deluxe de La Lucha Sanguchería Criolla, porque sé que te encanta y lo disfrutas mucho comiéndolo, provecho, mi amorcito ❤️",
+    ],
+    redeem: "Muéstrale esta pantalla a Sebastián para canjearlo.",
+    availableFromDay: 11,
+    placeholder: false,
+  },
+  {
+    id: "tacita-navidena",
+    code: "-PDlbNvejJHxn91nejvx",
+    kind: "cupon",
+    title: "🎄 Nuestra primera tacita navideña",
+    description: [
+      "Una tacita para nuestra primera chocolatada e intercambio de regalitos. Aunque, por el calor, cambiaremos el chocolate por una Inca Kola Zero. JAJAJA.",
+      "¡Que la disfrutes, mi amor! Te amo muchísimo. ❤️",
+    ],
+    redeem: "Muéstrale esta pantalla a Sebastián para canjearla.",
+    availableFromDay: 12,
+    placeholder: false,
+  },
 ];

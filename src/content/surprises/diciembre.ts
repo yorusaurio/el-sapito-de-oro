@@ -19,6 +19,8 @@ export const DECEMBER_SURPRISES: readonly Surprise[] = TITULOS_PRELIMINARES.filt
   if (entry.day === 8) return cartaOcho(entry.letter, entry.title);
   if (entry.day === 9) return cartaNueve(entry.letter, entry.title);
   if (entry.day === 10) return cartaDiez(entry.letter, entry.title);
+  if (entry.day === 11) return cartaOnce(entry.letter, entry.title);
+  if (entry.day === 12) return cartaDoce(entry.letter, entry.title);
   return pendiente(entry.day, entry.letter, entry.title);
 });
 
@@ -469,6 +471,115 @@ function cartaDiez(letter: string, title: string): Surprise {
       {
         kind: "regalo",
         giftId: "cuadro-pequenos",
+      },
+    ],
+  };
+}
+
+/** Día 11: los jueguitos de Happy Land y el sánguche de La Lucha. */
+function cartaOnce(letter: string, title: string): Surprise {
+  return {
+    id: "dia-11",
+    day: 11,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      paragraphs: [
+        "Qué competitiva te vuelves cuando de desafíos se trata. Es increíble cómo quieres ganarlo todo, mi amor. Y es algo que debo confesar: al inicio de nuestra relación me daba un poquito de cólera, porque en todos los juegos querías arrasar, mientras que yo simplemente buscaba desconectar mi mente y pasar un buen rato.",
+        "Sin embargo, hay un juego en el que nunca quise perder y en el que incluso podía darme el lujo de dejarte marcar algunos puntos, porque sabía que tenía el control suficiente para remontar y, como mínimo, conseguir un empate: el hockey de aire. En todos los demás podías sacarme ventaja por habilidad, destreza, práctica o cualquier otra cosa, pero en ese no podía dejarme aplastar. Ahí se jugaban mi honor, mi dignidad y mis derechos. JAJAJAJA.",
+        "Y es que jugar con una persona tan competitiva como tú termina siendo muy motivador. Cada ronda que terminábamos era digna de escribir una hoja entera y considerar alguno de esos enfrentamientos como uno de los momentos más tensos de nuestra relación. Verdaderamente parecía que queríamos destruirnos. Por mi propio bien, decidimos dejar de jugar hockey de aire, porque cualquier día me iba a caer un ladrillazo. 🗣️",
+        "Los otros juegos de disparos también se han convertido en todo un clásico. Me encanta cómo siempre encontramos alguna manera de divertirnos, ya sea después de haber llegado al jockey o simplemente por subir hasta el último nivel del Real Plaza Salaverry. ¡Qué picona que eres! Me dan ganas de llenarte de besos cada vez que te pones así, porque te conviertes en tú contra el mundo y parece que la única verdad válida es la tuya. Me encanta hacerte molestar y, sobre todo, me encanta ganarte. JAJAJAJA. Aunque debo admitir que no siempre me llevo la victoria, esas pocas veces en las que consigo hacerlo las disfruto muchísimo.",
+        "Te amo mucho, mi amor. Eres esa persona con la que elegiría jugar todos los fines de semana de mi vida, sin pensar ni por un segundo que es una ridiculez pasar tanto tiempo acumulando puntos para conseguir un Goku con tinte rosado. Y quién sabe, algún día acumularé tantos puntos que podré comprarte ese carrito que tanto deseas.",
+        "Creo que en una relación también debe existir esa picardía: esas ganas de superar al otro, de hacerle cachita y de celebrar una victoria por más insignificante que parezca. Me encanta cuando te pones competitiva, cuando por un momento te olvidas por completo de que soy tu enamorado y nos convertimos en dos rivales que solamente quieren ganar.",
+        "Pero, sin duda alguna, es un deleite tenerte a mi lado y disfrutar de tu compañía en cada uno de estos juegos. A veces me haces pensar en esa compañera que nunca tuve cuando era niño, esa persona a la que tanto anhelaba tener cerca para que me siguiera la corriente y compartiera conmigo las ganas de jugar. Me encanta que despiertes en mí ese entusiasmo por entrar a cualquier jueguito que encontremos en nuestro camino, incluso cuando inicialmente no tenía pensado jugar. Muchísimas gracias por ser mi compañera en momentos como estos, por hacerme sentir tan cómodo y tan libre de disfrutar de estas pequeñas cosas. A veces me pregunto dónde estuviste todo este tiempo y por qué demoraste tanto en llegar para acompañarme en mis jueguitos.",
+        "Y si algo tengo claro es que eres una digna rival, pero, por encima de todo, eres la compañera con la que quiero seguir compartiendo estos momentos. Porque, pensándolo bien, no podría esperar menos de ti, porque eres tú.",
+        "Sin más que decir, mi amor, te amo muchísimo. Te mando un beso enorme y espero que te guste el cupón de este día. ❤️",
+      ],
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-11/dia-11-foto.jpg",
+            alt: "Estaba escogiendo la foto para subir esta carta, por eso te mandé varios mensajes en WhatsApp diciéndote lo bella, preciosa, hermosa, que me pareces. ❤️",
+            caption:
+              "Estaba escogiendo la foto para subir esta carta, por eso te mandé varios mensajes en WhatsApp diciéndote lo bella, preciosa, hermosa, que me pareces. ❤️",
+            width: 3024,
+            height: 4032,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "sanguche-pollo-deluxe",
+      },
+    ],
+  };
+}
+
+/** Día 12: el juego de terror, las fotos de Halloween y la tacita navideña. */
+function cartaDoce(letter: string, title: string): Surprise {
+  return {
+    id: "dia-12",
+    day: 12,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amor:",
+      paragraphs: [
+        "¡Qué espectacular fue jugar contigo un jueguito de terror! Te juro que nunca me habría imaginado estar los dos juntos, compartiendo una partida de este tipo de juegos. Tú sabes que no soy mucho de esos títulos, pero la ocasión lo ameritaba. Había preparado todo mi cuarto con una decoración bastante terrorífica para ese día y, por supuesto, no podían faltar un par de buenos sustos. JAJAJAJA.",
+        "Y a pesar de que aquel día de Halloween, en el que decoré todo el cuartito, terminé vomitando como tres veces, sí logré disfrutar muchísimo del jueguito. Amor, te juro que ese día veía cómo el juego me daba vueltas en la cabeza y, por más que quería aguantar, asu, amor, ¡qué bárbara aquella situación! JAJAJAJA. Increíble lo que llegué a pasar por jugar contigo. Que se repita.",
+        "Lo bonito es que, en nuestra siguiente ocasión, conseguimos avanzar mucho más en el nivel y llegamos a una parte en la que teníamos que escondernos debajo de una cama porque, de lo contrario, uno de los malos vendría a ajusticiarnos. JAJAJAJA. Y, como era de esperarse, ocurrió justamente lo que más temíamos: apareció el patita ese y nos hizo papilla. JAJAJAJA.",
+        "Tú saltaste hasta el techo y yo intentaba sujetarte para que no salieras volando, mi amor. JAJAJAJA. ¡Qué manera de asustarnos! Pero son precisamente ese tipo de anécdotas las que hacen que nuestra relación sea cada vez más divertida y memorable.",
+        "Y repasando un poquito aquel día de la decoración, recuerdo que había preparado una pequeña lista de las cosas que quería que realizáramos juntos. Por ejemplo, lo del arco y la flecha tenía una pequeña referencia a la Odisea. Quería que hiciéramos una especie de desafío en el que quien consiguiera más puntos con el arco y la flecha se llevara algo superwow. Lamentablemente, por falta de tiempo no llegué a preparar esa actividad, así que queda pendiente para una próxima oportunidad, esta vez con un poquito más de tiempo. JAJAJAJA.",
+        "Las tacitas de calavera también fueron un plus, porque sé cuánto te encantan las tazas y me hace mucha ilusión que, en cada festividad o evento que compartamos, podamos tener algunas orientadas a esa temática. Me gustaría que poco a poco vayamos formando nuestra pequeña colección de tazas para cada ocasión especial.",
+        "Y ni qué decir de toda la decoración. Estuve saltando de un lado a otro para pegar cada cosita, se me acabó la cinta adhesiva y tuve que salir a comprar más. Lo de la ventana fue todo un desafío porque no encontraba la manera de pegar correctamente los adornos. Al final, se me ocurrió dejarlos pegados en su propio plástico durante toda la tarde y, cuando fui a retirarlo, ¡todo había quedado perfectamente adherido! JAJAJAJA. En ese momento me sentía el mismísimo máster en decoración de interiores.",
+        "Y es que, amor, quería cuidar cada detalle para que tuviéramos un ambiente bonito y pudiéramos disfrutar de nuestro primer Halloween juntos. Me hacía mucha ilusión preparar todo aquello y tener una experiencia tan bonita a tu lado. Gracias por acompañarme y por permitirme vivir tantas primeras veces contigo. No sabes lo especial que es para mí poder compartir estas pequeñas locuras y convertirlas en recuerdos que algún día volveremos a contar entre risas.",
+        "Lo más bonito es saber que seguramente esta no será la última vez que te asustes con uno de estos jueguitos y termines corriendo a tu cuartito por miedo a la oscuridad. JAJAJAJA. No sabes cuánto te amo, mi amor, y cuánto me gusta que podamos compartir hasta estos momentos de terror, miedo y Ozuna.",
+        "También me gustaría que apartemos otra fecha para nuestros jueguitos de terror y volvamos a pasarla bien, asustándonos juntos. Incluso me encantaría que reservemos un día de nuestro calendario exclusivamente para nuestros días de juegos. Podemos quedarnos en mi casa jugando en la PC o salir a disfrutar de esos jueguitos mecánicos que tanto nos divierten.",
+        "Creo que son pequeños espacios que nos permiten desconectarnos de todo, liberar el estrés y despejar la mente, pero, sobre todo, seguir construyendo recuerdos juntos. Porque al final, mi amor, no importa tanto qué juguemos, sino tenerte al otro lado de la pantalla o a mi ladito, compartiendo conmigo esas pequeñas aventuras.",
+      ],
+      closing: "Con mucho cariño,",
+      signature: "Sebastián",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-12/dia-12-foto.jpg",
+            alt: "Con el gorro de fiesta, en el cuarto iluminado de rojo.",
+            width: 955,
+            height: 1273,
+          },
+          {
+            path: "dia-12/dia-12-foto_2.jpg",
+            alt: "La mesa de la ventana, con las bebidas, los dulces y la ciudad de noche.",
+            width: 955,
+            height: 1273,
+          },
+          {
+            path: "dia-12/dia-12-foto_3.jpg",
+            alt: "Con la máscara de Batman, entre la decoración del cuarto.",
+            width: 955,
+            height: 1273,
+          },
+          {
+            path: "dia-12/dia-12-foto_4.jpg",
+            alt: "Las cartas del juego sobre la cama, junto a la diadema y la tacita.",
+            width: 955,
+            height: 1273,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "tacita-navidena",
       },
     ],
   };
