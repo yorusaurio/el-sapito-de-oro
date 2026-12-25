@@ -63,6 +63,7 @@ export function PhotoGallery({ photos }: { photos: ImageView[] }) {
             <button
               type="button"
               onClick={() => open(position)}
+              data-marco
               className="block w-full rounded-[4px] bg-white p-2 shadow-[0_14px_30px_-20px_rgb(80_1_21/0.7)] ring-1 ring-niebla transition duration-300 hover:-translate-y-0.5"
               aria-label={`Ampliar foto: ${photo.alt}`}
             >

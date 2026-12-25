@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./navidad.css";
 
 @theme {
   /* Paleta de Sebastián: de frambuesa a borgoña casi negro */

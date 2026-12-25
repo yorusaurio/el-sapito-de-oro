@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarHeart, ExternalLink, MapPin, Music2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { GiftReveal } from "@/components/gifts/gift-reveal";
 import { GiftTicket } from "@/components/gifts/gift-ticket";
 import { AudioPlayer } from "@/components/media/audio-player";
@@ -20,9 +21,12 @@ export function SurpriseBlocks({
   chapters = false,
   videoGateId = null,
   videoGateCatch = DEFAULT_CATCH,
+  separator = null,
 }: {
   blocks: BlockView[];
   chapters?: boolean;
+  /** Adorno entre bloques (cartas con tema). */
+  separator?: ReactNode;
   /** Si hay video + regalito, bloquea el cupón hasta terminar el video. */
   videoGateId?: string | null;
   videoGateCatch?: string;
@@ -37,6 +41,7 @@ export function SurpriseBlocks({
   const afterBook = book ? blocks.slice(bookAt + 1) : [];
   const bookPhoto = book ? photoForBook(afterBook) : null;
   const bookTail = afterBook.filter((block) => block.kind !== "fotos");
+  const lastVideoAt = blocks.reduce((last, block, index) => (block.kind === "video" ? index : last), -1);
 
   return (
     <VideoGateProvider gateId={gateId} catchPhrase={videoGateCatch}>
@@ -44,23 +49,24 @@ export function SurpriseBlocks({
         {book ? (
           <>
             {blocks.slice(0, bookAt).map((block, index) => (
-              <Block key={index} block={block} />
+              <Block key={index} block={block} unlocksGift={index === lastVideoAt} />
             ))}
             <LetterBook letter={book} photo={bookPhoto}>
               {bookTail.map((block, index) => (
-                <Block key={index} block={block} />
+                <Block key={index} block={block} unlocksGift={blocks.indexOf(block) === lastVideoAt} />
               ))}
             </LetterBook>
           </>
         ) : (
           blocks.map((block, index) => (
             <section key={index} aria-label={chapters ? `Capítulo ${ROMAN[index] ?? index + 1}` : undefined}>
+              {index > 0 ? separator : null}
               {chapters && blocks.length > 1 ? (
                 <p className="versalitas mb-5 text-center text-frambuesa" aria-hidden>
                   {ROMAN[index] ?? index + 1}
                 </p>
               ) : null}
-              <Block block={block} />
+              <Block block={block} unlocksGift={index === lastVideoAt} />
             </section>
           ))
         )}
@@ -76,19 +82,19 @@ function photoForBook(tail: BlockView[]): { src: string | null; alt: string } | 
   return { src: first.src, alt: first.alt };
 }
 
-function Block({ block }: { block: BlockView }) {
+function Block({ block, unlocksGift = true }: { block: BlockView; unlocksGift?: boolean }) {
   switch (block.kind) {
     case "carta":
       return (
         <div className="font-serif text-[1.24rem] leading-[1.75] text-tinta sm:text-[1.32rem]">
           {block.greeting ? <p className="mb-6 italic text-borgona">{block.greeting}</p> : null}
-          <div className="space-y-5 text-pretty">
+          <div className="space-y-5 text-pretty" data-cuerpo>
             {block.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
           </div>
           {block.closing || block.signature ? (
-            <div className="mt-10 text-right">
+            <div className="mt-10 text-right" data-firma>
               {block.closing ? <p className="italic text-tinta/80">{block.closing}</p> : null}
               {block.signature ? <p className="mt-1 text-2xl italic text-borgona">{block.signature}</p> : null}
             </div>
@@ -110,8 +116,14 @@ function Block({ block }: { block: BlockView }) {
       );
     case "video":
       return (
-        <div>
-          <VideoPlayer src={block.src} poster={block.poster} aspectRatio={block.aspectRatio} captions={block.captions} />
+        <div data-video>
+          <VideoPlayer
+            src={block.src}
+            poster={block.poster}
+            aspectRatio={block.aspectRatio}
+            captions={block.captions}
+            unlocksGift={unlocksGift}
+          />
           {block.caption ? <Caption text={block.caption} /> : null}
         </div>
       );

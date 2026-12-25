@@ -1,0 +1,184 @@
+/*
+ * Tema de Navidad (carta del día 25). Todo vive bajo `.navidad`,
+ * así que las demás cartas no cambian.
+ */
+
+html:has(.navidad) {
+  background-color: #061f17;
+}
+
+.navidad {
+  --oro: #c9a14a;
+  --oro-claro: #ecd18a;
+  --pino: #14503a;
+}
+
+.navidad.noche {
+  background-color: #061f17;
+  background-image:
+    radial-gradient(90% 55% at 50% -8%, rgb(37 112 81 / 0.55), transparent 70%),
+    radial-gradient(80% 45% at 50% 108%, rgb(142 19 39 / 0.5), transparent 70%);
+}
+
+/* Nieve detrás de la carta: se ve en el cielo y no estorba la lectura. */
+.nieve {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.copo {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgb(255 255 255 / 0.7);
+  animation: nevar linear infinite;
+}
+
+@keyframes nevar {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--deriva, 20px), 105vh, 0);
+  }
+}
+
+.navidad-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+/* Guirnalda de luces */
+.guirnalda {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 2.25rem;
+}
+
+.guirnalda-tramo {
+  position: relative;
+  flex: 1;
+}
+
+.foco {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.75rem;
+  margin-left: -0.25rem;
+  border-radius: 45% 45% 50% 50%;
+  box-shadow: 0 0 10px 2px currentColor;
+  animation: titilar 2.8s ease-in-out infinite;
+}
+
+@keyframes titilar {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Hoja de la carta con doble filete dorado */
+.navidad .carta-navidad {
+  position: relative;
+  padding-inline: max(2rem, min(3.5rem, 8vw));
+  box-shadow:
+    0 0 0 1px rgb(201 161 74 / 0.6),
+    0 40px 90px -40px rgb(0 0 0 / 0.95);
+}
+
+.navidad .carta-navidad::before,
+.navidad .carta-navidad::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.navidad .carta-navidad::before {
+  inset: 8px;
+  border: 1.5px solid rgb(201 161 74 / 0.75);
+}
+
+.navidad .carta-navidad::after {
+  inset: 13px;
+  border: 1px solid rgb(201 161 74 / 0.35);
+}
+
+.navidad .carta-navidad h1 {
+  color: var(--pino);
+}
+
+/* «¡Feliz Navidad!» abre la carta como titular */
+.navidad [data-cuerpo] > p:first-child {
+  margin-bottom: 1.75rem;
+  text-align: center;
+  font-size: 1.75em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-borgona);
+}
+
+.navidad [data-firma] {
+  text-align: center;
+}
+
+.navidad [data-firma]::before {
+  content: "";
+  display: block;
+  width: 7rem;
+  height: 1px;
+  margin: 0 auto 1.25rem;
+  background: linear-gradient(90deg, transparent, var(--oro), transparent);
+}
+
+.navidad [data-firma] p {
+  text-wrap: balance;
+}
+
+/* Fotos y video enmarcados. El marco va como borde para que el carrusel no lo recorte. */
+.navidad [data-marco] {
+  border: 1.5px solid var(--oro);
+  box-shadow: 0 18px 34px -20px rgb(6 31 23 / 0.75);
+}
+
+.navidad [aria-roledescription="carrusel"] {
+  align-items: center;
+}
+
+/* Un respiro para que la foto vecina no asome por el borde. */
+.navidad [aria-roledescription="carrusel"] > figure {
+  padding-inline: 3px;
+}
+
+.navidad [data-video] > :first-child {
+  outline: 1.5px solid var(--oro);
+  outline-offset: 5px;
+}
+
+/* Regalito envuelto con listón dorado */
+.navidad [data-liston] {
+  background-image: linear-gradient(180deg, var(--oro-claro), var(--oro));
+}
+
+.navidad [data-cupon] > div {
+  box-shadow:
+    0 0 0 1.5px var(--oro),
+    0 24px 48px -28px rgb(6 31 23 / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nieve {
+    display: none;
+  }
+}

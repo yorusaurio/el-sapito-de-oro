@@ -77,7 +77,7 @@ export function GiftTicket({ gift, note }: { gift: AvailableGift; note?: string 
   };
 
   return (
-    <article className="relative mx-auto w-full max-w-md" aria-labelledby={`regalo-${gift.code}`}>
+    <article data-cupon className="relative mx-auto w-full max-w-md" aria-labelledby={`regalo-${gift.code}`}>
       <div className="papel relative overflow-hidden rounded-2xl shadow-[0_24px_48px_-28px_rgb(80_1_21/0.85)] ring-1 ring-niebla">
         <div className="h-1.5 bg-gradient-to-r from-frambuesa via-borgona to-noche" aria-hidden />
         <div className="px-7 pt-7 pb-6 text-center">

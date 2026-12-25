@@ -21,6 +21,19 @@ export const DECEMBER_SURPRISES: readonly Surprise[] = TITULOS_PRELIMINARES.filt
   if (entry.day === 10) return cartaDiez(entry.letter, entry.title);
   if (entry.day === 11) return cartaOnce(entry.letter, entry.title);
   if (entry.day === 12) return cartaDoce(entry.letter, entry.title);
+  if (entry.day === 13) return cartaTrece(entry.letter, entry.title);
+  if (entry.day === 14) return cartaCatorce(entry.letter, entry.title);
+  if (entry.day === 15) return cartaQuince(entry.letter, entry.title);
+  if (entry.day === 16) return cartaDieciseis(entry.letter, entry.title);
+  if (entry.day === 17) return cartaDiecisiete(entry.letter, entry.title);
+  if (entry.day === 18) return cartaDieciocho(entry.letter, entry.title);
+  if (entry.day === 19) return cartaDiecinueve(entry.letter, entry.title);
+  if (entry.day === 20) return cartaVeinte(entry.letter, entry.title);
+  if (entry.day === 21) return cartaVeintiuno(entry.letter, entry.title);
+  if (entry.day === 22) return cartaVeintidos(entry.letter, entry.title);
+  if (entry.day === 23) return cartaVeintitres(entry.letter, entry.title);
+  if (entry.day === 24) return cartaVeinticuatro(entry.letter, entry.title);
+  if (entry.day === 25) return cartaVeinticinco(entry.letter, entry.title);
   return pendiente(entry.day, entry.letter, entry.title);
 });
 
@@ -581,6 +594,635 @@ function cartaDoce(letter: string, title: string): Surprise {
         kind: "regalo",
         giftId: "tacita-navidena",
       },
+    ],
+  };
+}
+
+/** Día 13: el vocabulario de los dos y el set de Cinnamon Roll. */
+function cartaTrece(letter: string, title: string): Surprise {
+  return {
+    id: "dia-13",
+    day: 13,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi corazón",
+      paragraphs: [
+        "Un día comenzamos a darle significado a las cosas con nuestras propias palabras y fue así como, poco a poco, fuimos creando nuestro propio vocabulario. Por ejemplo, los famosos «besos de parque» y los besos que no son de parque JAJAJAJA. Aquellos que, según nuestras propias reglas, unos son permitidos por la sociedad y otros definitivamente no tanto.",
+        "También está uno muy popular que comenzaste a decir tú: «Peluchería» JAJAJAJAJA. Me hace demasiada gracia porque, ¿acaso no es así como se llama la tienda donde venden peluches? También tenemos «pegriloso», esa peculiar manera de decir «peligroso» que ya se volvió parte de nuestro repertorio.",
+        "Y ni qué decir de algo mucho más íntimo y especial: el «amorcito». ¡Qué manera tan linda de llamarlo! JAJAJAJA.",
+        "Pero creo que esa es precisamente la esencia de lo nuestro: encontrarle un significado especial hasta a las cosas más simples, inventar palabras, crear bromas y construir pequeños códigos que probablemente nadie más entendería.",
+        "Nadie más entendería lo increíble que es llevar canchita de Cineplanet a Cinemark JAJAJAJA, ni tampoco lo bonito que puede ser quedarnos en casa, echaditos viendo una película, sin hacer absolutamente nada, simplemente juntando nuestros corazones y sintiendo cuánto nos amamos.",
+        "Nadie entendería nuestros días de hamburguesa y nuestros días de Chifa. Aunque, si dependiera de mí, intercambiaría todos mis días de Chifa por los de hamburguesa solo por ti JAJAJAJA. Tampoco entenderían nuestra costumbre de pedir una Inca Kola para cada uno e ir sirviéndonos de nuestras propias botellitas.",
+        "Y qué decir de nuestros makis: pedir 2 furais, 2 cubas y 1 parrillero, acompañaditos de su respectiva salsa de soya. ¡Qué mágico puede ser algo tan sencillo cuando lo compartimos juntos!",
+        "Tampoco entenderían tu afición por Harry Styles ni la mía por Duki JAJAJAJA. Son esas pequeñas cosas, gustos, costumbres y ocurrencias las que poco a poco se han convertido en parte de nuestra historia.",
+        "¿Y sabes qué es lo más bonito de todo? Que no necesitamos que nadie más lo entienda. Son nuestras cosas, nuestros momentos y nuestras pequeñas tradiciones. Aunque para los demás puedan parecer simples tonterías, para mí tienen un valor inmenso porque las comparto contigo.",
+        "Me encanta pensar que estamos construyendo un mundo pequeñito dentro de este mundo enorme, uno en el que tenemos nuestras propias palabras, nuestros propios chistes, nuestras costumbres y maneras de demostrar amor. Un mundo al que siempre quiero volver porque es el que comparto contigo.",
+        "Y si hay algo que probablemente nadie más llegará a comprender del todo, es lo inmenso que es el amor que siento por ti.",
+        "Te amo muchísimo, mi amor. Y espero que nunca dejemos de coleccionar estas ñoñerías, de inventar nuevas palabras, de reírnos por cualquier tontería y de seguir construyendo recuerdos que, aunque parezcan pequeñitos, significan muchísimo para nosotros.",
+        "Te amo, mi amorcito. Y qué bonito es tener un mundo que solo tú y yo sabemos entender. ❤️",
+      ],
+      closing: "Con todo el amor del mundo,",
+      signature: "Tu negrito de ojos claros.",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-13/dia-13-foto.jpg",
+            alt: "Aquí, una foto donde ambos estamos del mismo color",
+            caption: "Aquí, una foto donde ambos estamos del mismo color",
+            width: 4032,
+            height: 3024,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "cinnamon-roll-slime-mart",
+      },
+    ],
+  };
+}
+
+/** Día 14: las aventuras improvisadas y la cena de MU Mua. */
+function cartaCatorce(letter: string, title: string): Surprise {
+  return {
+    id: "dia-14",
+    day: 14,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi amor:",
+      paragraphs: [
+        "Cuando pienso en nuestras aventuras, inevitablemente recuerdo todas esas veces en las que terminábamos organizando nuestros planes sobre la marcha. A veces todo comenzaba con un antojo, otras con las ganas de conocer algún lugar nuevo y, sin darnos cuenta, terminábamos teniendo un día entero de recuerdos para guardar.",
+        "¿Te acuerdas de aquella vez que fuimos al Cherry Blossom? ¿Creo que así se llamaba? JAJAJA. Fue precioso recorrer aquel lugar, tomarnos fotitos por el camino y detenernos en cada rinconcito que nos llamaba la atención. Aunque, pensándolo bien, ese mismo camino que al principio parecía tan mágico terminó convirtiéndose en una pequeña película de terror... ¡DEL TERROR DE QUE NOS ROBARAN! JAJAJA. Pero, fuera de bromas, recuerdo lo bonito que fue compartir aquella tarde contigo. Y como no podía faltar en nuestros planes, terminamos cerrando el día con una buena comelona y unos riquísimos wraps de Naed. Que, dicho sea de paso, ¿CUÁNDO REGRESAMOS, MI AMOR?????",
+        "Y hablando de esos planes que nacen de repente, ¿cómo olvidar aquel domingo en el que te convertiste en toda una chica de bicicleta? Tan tierna que te veías con tu bicicletita, mi amor. Nos fuimos hasta el malecón para disfrutar un ratito del aire y sentirnos cerquita del mar. Quizá para alguien más haya sido simplemente una salida en bicicleta, pero para mí tuvo algo muy especial: compartir contigo una actividad que disfruto muchísimo y descubrir lo bonito que es tener a mi lado a alguien con quien puedo disfrutar de esas pequeñas cosas. No sabes lo feliz que me hace poder incluirte en esos momentos que forman parte de mí y, al mismo tiempo, descubrir contigo nuevas maneras de pasarla bien.",
+        "¡Y WASH! Como si no hubiéramos tenido suficiente, ese mismo miércoles ya estábamos en el Museo Larco. JAJAJA. Recuerdo que estaba nerviosísimo con un montón de cosas en la cabeza: que no se nos pasara el tiempo de la reserva, que las flores que había elegido fueran preciosas para ti, qué terminaría poniéndome y hasta qué íbamos a comer. Tenía tantas ganas de que todo saliera bonito que probablemente me preocupé por cada pequeño detalle. Pero bastó con llegar, verte preciosa como siempre y tenerte frente a mí para darme cuenta de que, independientemente de cómo saliera todo, ya tenía lo más importante para disfrutar aquella cita: tu compañía. Fue una experiencia preciosa y me encantaría que el próximo año podamos repetir algo así, con una cita completamente romántica organizada por MU Mua. ¡Tenemos que hacerlo realidad!",
+        "Y, por cierto, si algún día necesitamos distraer al enemigo, ya tenemos nuestra foto de FELIZ ANIVERSARIO. JAJAJA. Porque nosotros, desde el tercer mes, ya andábamos celebrando el año. Y es que, de alguna manera, siempre encontramos motivos para celebrar lo nuestro. Para nosotros, los tres meses siempre fueron importantes, y creo que eso dice mucho de cómo hemos vivido nuestra relación: disfrutando cada etapa, dándole valor a cada fecha y encontrando cualquier excusa para hacer de un día común algo especial.",
+        "Pero ¿sabes qué es lo que más me gusta de recordar todas estas cosas? Que, detrás de cada fotografía, cada salida y cada plan improvisado, estamos nosotros. Dos jóvenes que simplemente querían disfrutar de sus días, conocer lugares, probar cosas ricas, hacer alguna que otra locura y, sobre todo, compartir la vida. Y qué bonito es darme cuenta de que, aunque esos días ya pasaron, la felicidad que sentí en ellos sigue acompañándome hasta hoy.",
+        "Sigo siendo feliz contigo, sigo sintiéndome amado y sigo teniendo muchísimas ganas de vivir nuevas experiencias a tu lado. Porque no se trata únicamente de los lugares que visitamos o de las cosas que hacemos, sino de tenerte conmigo mientras descubrimos el mundo a nuestra manera. Me encanta que seas parte de mis aventuras y que, poco a poco, hayamos construido una historia llena de recuerdos que probablemente seguiremos contando entre risas dentro de muchos años.",
+        "Y es que, amor, revivió el romanticismo. JAJAJA. Eres de lo mejor que me ha pasado en la vida y alguien a quien quiero cuidar muchísimo. Gracias por darme tantos motivos para estar alegre, por acompañarme en mis ocurrencias, por hacerme sentir tan querido y por inspirarme a ser alguien mejor cada día. Eres mi MOTOR Y MOTIVO, y quiero seguir demostrándote con acciones lo importante que eres para mí.",
+        "Ojalá nunca nos falten los planes improvisados, los antojos repentinos, las bicicleteadas, las fotitos, las comelonas y esas ganas de salir a descubrir algún lugar nuevo. Ojalá sigamos encontrando motivos para escaparnos un ratito de la rutina y crear recuerdos que algún día volveremos a leer con una sonrisa. Porque, si algo tengo claro, es que todavía nos quedan muchísimas aventuras por vivir y no se me ocurre alguien con quien quisiera compartirlas más que contigo.",
+        "Te amo hasta el infinito y más allá.",
+      ],
+      closing: "Con mucho cariño,",
+      signature: "Upese ❤️",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-14/dia-14-foto_1.jpeg",
+            alt: "Los dos bajo las luces, contra una tela rosa.",
+            width: 720,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_2.jpeg",
+            alt: "Frente a los arcos de flores iluminados.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_3.jpeg",
+            alt: "Un beso en la mejilla, entre las luces del jardín.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_4.jpeg",
+            alt: "Con el casco de bicicleta y la botella de agua.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_5.jpeg",
+            alt: "Con el casco, junto a la bicicleta blanca.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_6.jpeg",
+            alt: "La tarjetita de feliz aniversario en la mesa del Museo Larco.",
+            width: 720,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_7.jpeg",
+            alt: "Sentada a la mesa, con la chaqueta marrón.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_8.jpeg",
+            alt: "Con el ramo de rosas, entre las buganvillas.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-14/dia-14-foto_9.jpeg",
+            alt: "Los dos junto al muro de flores rojas, con el ramo.",
+            width: 960,
+            height: 1280,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "cena-romantica",
+      },
+    ],
+  };
+}
+
+/** Día 15: la media rota y el cine en casa. */
+function cartaQuince(letter: string, title: string): Surprise {
+  return {
+    id: "dia-15",
+    day: 15,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi corazón:",
+      paragraphs: [
+        "Con esta, ya serían 15 cartas en las que hemos ido recordando distintos pasajes de nuestra historia; pequeños momentos que nos han permitido integrarnos, comprendernos y compartir esta corta, pero tan bonita vida que estamos construyendo juntos.",
+        "Estoy seguro de que deben estar gustándote los cupones, porque cada uno representa una pequeña muestra del amor, cariño y respeto que te tengo. Todos están pensados a tu medida y, sobre todo, para que puedas disfrutarlos enteramente. Al igual que los sobres, cada carta intenta seguir una temática, un pequeño guion o una forma particular de comunicarte lo que pasa por mi cabeza y por mi corazón. Y créeme que detrás de cada escrito hay mucho de mí. Algunas veces los he escrito sonriendo, recordando lo felices que hemos sido; otras, con lágrimas en los ojos, entre la alegría y la nostalgia de volver a vivir mentalmente ciertos momentos.",
+        "Porque, así como aquella media rota nos permite recordar una anécdota tan particular, existen muchísimos otros símbolos, objetos, lugares y situaciones que, de una u otra manera, nos transportan a momentos de nuestra historia. Me encanta pensar que hemos conseguido darle un significado especial a cosas que, para cualquier otra persona, podrían pasar completamente desapercibidas. Y creo que eso también es parte de lo bonito de lo nuestro: haber convertido pequeños detalles en recuerdos que siempre tendrán un lugar especial en nosotros.",
+        "Yo, fiel a mis dramas, fiel a cumplir cualquiera de tus caprichos y, sobre todo, fiel a querer estar siempre a tu lado. Y es que encontrar a una compañera como tú en este mundo es como encontrar un oasis en medio del desierto; más complicado todavía, como encontrar una aguja en un pajar o, qué sé yo, encontrar un blanco en Chincha. Podría seguir con mis analogías, pero creo que ya entiendes a dónde quiero llegar. Encontrar a alguien con quien puedas compartir tu vida, sentirte cómodo, ser tú mismo y proyectar tantos sueños no es algo que suceda todos los días. Yo, por mi parte, siento que me gané la lotería al haber coincidido contigo.",
+        "Estoy seguro de que ni tú ni yo habríamos imaginado todo lo que llegaríamos a construir juntos. Quizá nunca estuvo en nuestros planes, quizá simplemente coincidimos en el momento menos esperado, pero qué bonito es pensar que, entre tantas personas y tantos caminos posibles, terminamos encontrándonos. Y si algo tengo claro, es que no cambiaría esa casualidad por nada.",
+        "Te amo muchísimo, mi amor, y estoy completamente convencido de que nos irá muy bien. Que seremos exitosos, que conseguiremos todo aquello que nos propongamos y que tendremos una vida muy bonita juntos. Lo digo con tanta seguridad porque he visto de lo que somos capaces cuando nos proponemos algo, porque confío en ti, en mí y en todo lo que podemos conseguir como equipo.",
+        "Agradezco al universo, a los astros y a todas esas casualidades que tuvieron que ocurrir para cruzarme con una chica tan linda, preciosa, guapa, bella, inteligente y, sobre todo, tan humana. Me encanta descubrir esa parte de ti en las pequeñas cosas, especialmente cuando me cuentas cuánto amas a Misky y a Samy, tus hijos gatunos, y cómo serías capaz de hacer cualquier cosa por ellos. Cuando te escucho hablar de esa manera, puedo sentir cuánto amor tienes para dar. Y me gusta mucho saber que esa misma sensibilidad, esa capacidad de querer y cuidar tan profundamente, también forma parte de la persona de la que me enamoré.",
+        "Ojalá nunca perdamos esa capacidad de encontrar algo especial en las cosas más pequeñas. Que sigamos acumulando anécdotas, objetos, fotografías y hasta medias rotas que algún día nos hagan sonreír al recordar todo lo que hemos vivido.",
+        "Porque, al final, no quiero acordarme solamente de los grandes acontecimientos de nuestra historia. Quiero acordarme también de todas esas pequeñas tonterías que, sin darnos cuenta, terminaron convirtiéndose en parte de nuestra vida.",
+        "Te amo muchísimo, mi corazón. Y qué suerte la mía de poder seguir escribiendo nuestra historia contigo.",
+      ],
+      closing: "Con mucho cariño,",
+      signature: "Tu chofer.",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-15/dia-15-foto_1.jpg",
+            alt: "Junto a la ventana, con la ciudad de noche.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-15/dia-15-foto_2.jpg",
+            alt: "Con la bandeja del cine, canchita y dos vasos.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-15/dia-15-foto_3.jpg",
+            alt: "Con la bandeja del cine, frente al afiche.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-15/dia-15-foto_4.jpg",
+            alt: "La media blanca rota en la rodilla.",
+            width: 3024,
+            height: 4032,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "par-de-medias-navidad",
+      },
+    ],
+  };
+}
+
+/** Día 16: horóscopos, el primer beso y el video. */
+function cartaDieciseis(letter: string, title: string): Surprise {
+  return {
+    id: "dia-16",
+    day: 16,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi vida.",
+      paragraphs: [
+        "Nunca me olvidaré de aquel día en el que buscaba hasta en los horóscopos alguna señal de compatibilidad entre nosotros, por más mínima que fuera. Y lo primero que me salió fue que nuestras peleas iban a ser titánicas JAJAJAJA. Me sorprendió bastante, pero creo que no llegaría a entenderlo del todo hasta el día de hoy.",
+        "Leía mi parte y era prácticamente un calco de lo que soy. Decía que Leo era demasiado demostrativo, que me gustaba ser firme con mis emociones, que necesitaba sentir amor y que valoraba mucho la reciprocidad. Y, amor, JAJAJA, ¡era una descripción mía en toda regla! Luego leía la tuya y también te describía a la perfección. Hablaba de tu independencia, de esa forma tan tuya de pensar las cosas antes de demostrar lo que sientes, de lo reservada que puedes ser y de cómo tu manera de amar es dedicar tiempo de calidad a las personas que realmente quieres. Desde entonces me gustaba pensar que lo nuestro estaba escrito en alguna parte y que, tarde o temprano, íbamos a terminar juntos. Tú, tan con tus cosas y acostumbrada a hacerlas por tu cuenta, y yo, tan empeñado en querer ayudarte en todo.",
+        "Y es que, amor, tú me gustabas desde mucho antes de nuestro primer beso del 03 de enero. Solo que nunca había tenido el atrevimiento de decírtelo. Recuerdo que, antes de darte ese beso, en mi cabeza solo había un pensamiento: «Bésala, es lo que tanto quieres y ya estás acá para hacerlo». Nunca había estado tan decidido a hacer algo ni había tenido tantas ganas de atreverme a vivir todo lo que quería. Y creo que ese atrevimiento terminó acompañándome durante toda nuestra relación, porque desde entonces no he dejado de querer vivir contigo todo tipo de aventuras, experiencias y momentos que nos permitan seguir construyendo nuestra historia.",
+        "Al principio estabas acostumbrada a no depender de nadie, algo que siempre he admirado de ti, pero también quería demostrarte que no tenías por qué hacerlo todo sola. Recuerdo que, cuando me ofrecí a ayudarte por primera vez, sentiste algo diferente, como si no estuvieras acostumbrada a que alguien se entregara tanto por ti. Y es que, amor, ¿cómo no voy a darlo todo por ti si tú me entregaste tu corazoncito, tu tiempo y todas tus ganas de amarme?",
+        "Eso sí, también recuerdo clarito cuando Capricornio decía que eras reservada con tus emociones, que te gustaba ir lento y poner tus filtros antes de dejar entrar a alguien. Y, amor, yo tuve que bajar de tercera a primera en mi caja de cambios, porque ir demasiado rápido te daba los mismos mareos que cuando vamos en taxi JAJAJAJA. Mil perdones por eso, mi amor. Poco a poco fui aprendiendo a bajar las revoluciones y a no sobreestimularte con tantas cosas a la vez. Había reglas como no hacer dos cosas en un mismo día porque ibas a explotar JAJAJA, y yo, firme con todas ellas, aprendiendo a disfrutar de cada pequeño pasito que dábamos.",
+        "También recuerdo que, cuando todavía éramos salientes, yo ya quería hacer tres cosas en un mismo día, regalarte mil cositas y llenarte de detalles, mientras tú te morías de pena cada vez que te daba algo JAJAJA. Pero poco a poco fuimos encontrando nuestro ritmo y aprendiendo a disfrutar de esas muestras de cariño de una manera que nos hiciera sentir cómodos a los dos. Uno de esos momentos que nunca olvidaré fue cuando me permitiste invitarte el 14 de febrero. Yo estaba muriéndome de miedo, amor, pensando si alguien ya te habría invitado antes que yo y si llegaría tarde a mi oportunidad JAJAJA. Cuando finalmente pude hacerlo, te juro que regresé feliz a mi casa. Y unos días antes de San Valentín te dije que formalmente te iba a llegar un pedido, aunque en realidad te había dicho que iba a mandarte un cuarto de pollo a la brasa, cuando lo que realmente estaba preparando eran unas rosas para que fueras mi San Valentín JAJAJAJA. Qué nervios tenía, amor, y qué bonito recuerdo guardo de todo eso.",
+        "Pero creo que uno de los momentos que más marcaron nuestra historia fue aquel 15 de febrero, cuando decidimos que queríamos seguir apostando por nosotros. Amor, desde ese día algo cambió en mí, como si finalmente tuviera la certeza de que quería vivir todo contigo. Mis ganas de conquistarte se hicieron aún más grandes, mi ilusión por cada pequeño momento aumentó y comencé a imaginar todo lo bonito que podríamos llegar a construir juntos. Ya no era solo aquel chico que llevaba tiempo queriendo besarte, sino alguien que quería ganarse tu corazón por completo y demostrarte día a día cuánto quería estar a tu lado. Y así llegamos al 3 de marzo, cuando finalmente me atreví a pedirte que fueras mi enamorada. Qué bonito es recordar que todo comenzó con esas ganas de intentarlo y terminó convirtiéndose en una de las cosas más lindas de mi vida: tenerte conmigo.",
+        "Y vaya que tuvimos nuestras aventuras durante esa etapa. Recuerdo todas esas ocasiones en las que tenía que esperarte en la esquinita porque no querías que tus papás vieran quién te recogía, o aquella vez en que tu hermano salió a buscar el carro que venía por ti JAJAJAJA. Qué de cosas hemos pasado, amor, y qué bonito es mirar atrás y darnos cuenta de cómo fuimos superando cada una de esas etapas hasta terminar compartiendo una tardecita de almuerzo con toda tu familia. Agradezco muchísimo la confianza que me has dado, el espacio que me has permitido ocupar en tu vida y todas las cosas tan lindas que hemos vivido juntos.",
+        "Y es que, desde el primer día, me sentí tan cómodo entre tus brazos, tan cautivado por lo ricos que son tus labios y por esa sensación tan bonita de tenerte cerquita. Muchas veces sueño con aquel 3, cuando éramos solo nosotros dos, besándonos en una esquina como si no existiera un mañana. Me encantaría volver un día a ese lugar y revivir nuestro primer beso, recordar cómo empezó todo y sentir nuevamente esas cosquillitas que me hacías sentir. Aunque estoy seguro de que, si volviera a pasar, terminaría enamorándome de ti exactamente de la misma manera.",
+      ],
+      closing: "Con todo el inmenso amor del mundo,",
+      signature: "Tu amor amor amor.",
+    },
+    extras: [
+      {
+        kind: "video",
+        video: { path: "dia-16/dia-16-video.mp4", aspectRatio: 9 / 16 },
+      },
+      {
+        kind: "regalo",
+        giftId: "lego-wall-e-y-eve",
+      },
+    ],
+  };
+}
+
+/** Día 17: las cartas de tarot y el picnic al atardecer. */
+function cartaDiecisiete(letter: string, title: string): Surprise {
+  return {
+    id: "dia-17",
+    day: 17,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi Vivi.",
+      paragraphs: [
+        "Cuando me comentaste que este mundo siempre te había gustado, en mi mente solo estaba la forma en la que podía ir poco a poco acercándome a él para compartirlo contigo. Era algo completamente desconocido para mí y, hasta cierto punto, me daba un poquito de miedo, porque siempre lo había relacionado con las magias oscuras y todo aquello que no terminaba de comprender.",
+        "Por eso comencé a averiguar cuáles serían las cartas indicadas para principiantes. Sin embargo, todas las que encontraba eran muy distintas a las que habíamos visto aquel día en Crisol, y eso me llenaba de dudas sobre si realmente sería buena idea regalártelas. Así que decidí ir hasta el centro de Lima para buscar un poquito más de información y, felizmente, encontré a una persona que sabía bastante del tema. Me recomendó unas cartas ideales para comenzar, junto con su manual, y en ese momento sentí que había encontrado el regalo perfecto para ti.",
+        "Lo curioso es que, cuando te las regalé, jamás imaginé que terminaríamos adentrándonos juntos en un mundo tan interesante. Poco a poco fuimos descubriendo que cada carta tenía su propio significado y que, de alguna manera, parecía conectarse con muchas de las cosas que estábamos viviendo. Me resulta increíble que algo que al principio era completamente desconocido para mí terminara despertando tanta curiosidad, y que incluso algunas de sus interpretaciones parecieran describir tan bien nuestro presente.",
+        "Quizá lo más bonito de todo esto sea que, entre cartas, interpretaciones y un poquito de azar, terminamos encontrando nuevas formas de conversar sobre nosotros, sobre lo que vivimos y hasta sobre aquello que imaginamos para nuestro futuro. Me encanta haber podido descubrir este mundo de tu mano y que algo que tanto te gustaba se haya convertido también en una experiencia que podemos compartir.",
+        "Y así fue como, poquito a poquito, te convertiste en una brujita todavía más interesante, capaz de leer las cartas y sorprenderme con todo lo que tienen por contar. ¡Felicitaciones, mi amor! Espero que sigamos descubriendo juntos muchísimas cosas más, incluso aquellas que todavía no sabemos que nos esperan.",
+      ],
+      closing: "Con mucho cariño,",
+      signature: "Tu amorcito.",
+    },
+    extras: [
+      {
+        kind: "video",
+        video: { path: "dia-17/dia-17-video.mp4", aspectRatio: 9 / 16 },
+      },
+      {
+        kind: "regalo",
+        giftId: "picnic-al-atardecer",
+      },
+    ],
+  };
+}
+
+/** Día 18: los recuerdos y la blusa. */
+function cartaDieciocho(letter: string, title: string): Surprise {
+  return {
+    id: "dia-18",
+    day: 18,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi bebé.",
+      paragraphs: [
+        "Cuando comencé a escribir estas cartas, nunca imaginé lo fantástico que sería volver a recorrer nuestra historia, ni lo mágico que resultaría enredarme en cada recuerdo, abrazarlo como si hubiera sucedido ayer y volver a sentir todo aquello que vivimos. Es increíble ver cómo, de mes en mes, fuimos cambiando, afianzándonos y aprendiendo a comprendernos cada vez mejor. Ver nuestros videos, recordar cada momento y descubrir cuánto hemos crecido juntos me hace sentir que estamos construyendo algo realmente bonito.",
+        "Si alguna vez alguien me preguntara si volvería a vivir todo lo que hemos pasado a tu lado, mi respuesta sería que sí, mil y una veces, y todas las que fueran necesarias. Porque sé que, después de cada aventura, cada aprendizaje y cada pequeño momento que nos ha traído hasta aquí, seguiremos estando nosotros dos, juntos, felices, abrazados y besándonos en cualquier parte del mundo. Y creo que esa es una de las cosas más bonitas de nuestra historia: saber que, sin importar todo lo que tengamos que recorrer, siempre quiero que seas tú quien esté a mi lado.",
+        "Agradezco muchísimo la manera en que te has abierto conmigo. Al principio, eras una persona bastante reservada con sus sentimientos, alguien que poco a poco me iba dejando conocer cada parte de sí misma. Desde el comienzo, yo quería conocerte por completo, descubrir cada detalle de ti, entender tu forma de sentir y todo aquello que te hace ser quien eres. Pero también aprendí que el amor no consiste en apresurar las cosas, sino en saber dar espacio, tener paciencia y permitir que ambos caminemos de la mano, descubriéndonos a nuestro propio ritmo.",
+        "Y hoy, mirando todo lo que hemos construido, me siento tan feliz de estar a tu lado. Porque cuando pienso en mis planes, en las cosas que quiero conseguir y en la vida que me gustaría construir, inevitablemente estás tú. Quiero crecer contigo, construir contigo, salir adelante contigo y celebrar cada pequeño y gran logro que nos espere. No quiero que nuestra historia se quede solamente en estos recuerdos tan bonitos que hoy puedo escribirte, sino que sigamos creando muchísimos más, de esos que algún día volveremos a abrazar como si hubieran sucedido ayer.",
+        "Gracias por confiar en mí, por permitirme conocerte cada vez más y por hacerme parte de tu vida. Gracias por cada momento que hemos convertido en un recuerdo y por todos los que todavía nos esperan.",
+        "Te amo muchísimo, mi bebé, de aquí hasta la luna, ida y vuelta cien veces. Y si alguna vez tenemos que volver a empezar nuestra historia, elegiría vivirla contigo una y otra vez.",
+      ],
+      closing: "Con todo mi cariño y amor",
+      signature: "S.A.R.M",
+    },
+    extras: [
+      {
+        kind: "video",
+        video: { path: "dia-18/dia-18-video.mp4", aspectRatio: 9 / 16 },
+      },
+      {
+        kind: "regalo",
+        giftId: "blusa-de-hym",
+      },
+    ],
+  };
+}
+
+/** Día 19: el cartel de jale y empuje, y Portal 1. */
+function cartaDiecinueve(letter: string, title: string): Surprise {
+  return {
+    id: "dia-19",
+    day: 19,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi persona favorita.",
+      paragraphs: [
+        "Llegamos a esta carta, la del jale y empuje. Muy chistosita, mi amor. JAJAJAJA. Demasiado chistoso aquel momento en el que me dijiste: «Creo que deberían haber los carteles más grandes». JAJAJAJA, te odio.",
+        "Pero, gracias a eso, ahora cada vez que veo un cartel de empuje, jale, pull o push, en un Tambo, establecimiento o cualquier otro lugar, me recuerdo exactamente de aquel momento. Y es que, desde entonces, yo, picón como siempre, nunca más dejé de leer los carteles de las puertas para abrírtelas, ni tampoco dejé de intentar ser lo caballeroso de siempre.",
+        "Me encanta abrirte las puertas y darte siempre la prioridad, aunque a veces no me ponga exactamente en medio de todo como debería. JAJAJAJA. Pero bueno, al menos lo intento, mi amor. Y es que quiero cuidarte hasta en esas pequeñas cosas, como cuando te pongo del lado contrario de la pista por si pasa algo y tener la oportunidad de tirarme a salvar tu vida de un veneco. JAJAJAJA.",
+        "También me acuerdo de aquella anécdota que me contaste, cuando tu mamá te dijo que no estabas conmigo porque sí tenía que abrirte las puertas y hacer todas esas cositas. JAJAJAJA. Me hizo muchísima gracia, mi amor, porque creo que es justamente algo que me nace hacer contigo. Me pongo bien atento con todo, y aunque a veces me gane la emoción o no me dé cuenta de alguna cosita, siempre intento estar pendiente de ti y de cómo puedo hacerte sentir más querida.",
+        "Y es que también son cositas como darme cuenta y servirte tu gaseosita, aunque hay veces en las que te me adelantas y la abres tú, pero yo, muy cortésmente, te robo tu gaseosa y te sirvo. JAJAJAJA. Pero bueno, son cositas, mi amor, y siento que voy mejorando cada vez. Ahora sí me fijo cuando el nivel de tu gaseosa va bajando y me adelanto a servirte para que siempre tengas agüita.",
+        "Me gusta estar atento a si tienes ganas de tomar agüita, de comer alguito o simplemente de algún antojito. Sé perfectamente que te gustan tus gomitas, que tienes debilidad por los brownies y los blondies, aunque entre esos dos hay uno que definitivamente se lleva tu corazón. JAJAJA. Y me encanta ir aprendiendo esas pequeñas cosas de ti, conocer tus gustos, tus antojos y todas esas cositas que te hacen ser mi Vivi.",
+        "Al final, me parece increíble cómo una tontería tan pequeña puede convertirse en un recuerdo que nos acompaña a todas partes. Ahora, cada cartel de jale y empuje me recuerda a ti, a nuestras bromas y a esas pequeñas costumbres que van naciendo sin darnos cuenta. Y, aunque seguramente tú solo querías que los carteles fueran más grandes, terminaste consiguiendo que yo nunca más dejara de fijarme en ellos.",
+        "Porque cuidarte también es eso, mi amor, estar atento a esos pequeños detalles que quizás parecen insignificantes, pero que para mí son otra manera de demostrarte cuánto te amo. Quiero seguir aprendiendo a cuidarte, a conocerte y a hacer que cada día te sientas más querida. Y aunque todavía tenga muchas cositas por mejorar, quiero que sepas que me encanta intentarlo contigo.",
+        "Te amo mucho, mi amor.",
+      ],
+      closing: "Con mucho amor y picardia,",
+      signature: "El que no sabe leer \"jale y empuje\".",
+    },
+    extras: [
+      {
+        kind: "video",
+        video: { path: "dia-19/dia-19-video.mp4", aspectRatio: 9 / 16 },
+      },
+      {
+        kind: "regalo",
+        giftId: "portal-1",
+      },
+    ],
+  };
+}
+
+/** Día 20: los carritos de Hot Wheels y la noche de cine. */
+function cartaVeinte(letter: string, title: string): Surprise {
+  return {
+    id: "dia-20",
+    day: 20,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, amor de mi vida:",
+      paragraphs: [
+        "Desde tu llegada han pasado cosas muy asombrosas en mi vida. Has conseguido que muchas cosas que antes parecían simples o cotidianas adquieran un significado especial, desde ciertos días del calendario hasta las pequeñas actividades que compartimos en nuestro día a día. Hoy, por ejemplo, es importantísimo el día de las hamburguesas, porque tenemos la bonita costumbre de celebrarlo comiéndonos unas, así como también todas esas fechas que poco a poco se han convertido en parte de nuestra historia.",
+        "Me encanta que podamos celebrar estas pequeñas cosas, que les demos importancia y que te animes junto a mí a ser detallista con cada una de ellas. Creo que eso es algo muy bonito de nosotros, porque no necesitamos grandes ocasiones para encontrar motivos para disfrutar juntos. Aprecio muchísimo todo lo que haces por mí, la ilusión con la que compartes mis ocurrencias y la manera en la que también consigues que las tuyas se conviertan en algo especial para mí. Te amo mucho, mi amor, y me gustaría darte un pedacito de mi corazón para que puedas llevarme contigo a todos lados.",
+        "Y es que, cuando estoy en algún lugar y no te encuentro a mi ladito, mi mente inevitablemente te imagina acompañándome. Pienso en cómo sería disfrutar contigo de ese instante, compartir alguna ocurrencia o simplemente tenerte cerca mientras hacemos cualquier cosa. Me hace mucha ilusión darme cuenta de que, incluso cuando no estamos juntos, encuentro pequeñas maneras de sentirte presente. Es como si una parte de ti siempre me acompañara y otra de mí estuviera esperando el momento de volver a encontrarte.",
+        "Así como los carritos de Hot Wheels tomaron relevancia en nuestras vidas, también lo hicieron las Barbies y las muñecas de Monster High. Y te prometo, mi amor, que el año entrante te compraré una de ellas. De eso no tengas ninguna duda, porque realmente me emociona muchísimo la idea de regalártelas y darte la oportunidad de reencontrarte con esa Vivi chiquita que todavía llevas dentro. Me encanta pensar que podemos compartir nuestros gustos de la infancia, descubrir esas pequeñas ilusiones que nos acompañaron mientras crecíamos y darnos el permiso de volver a disfrutar de ellas sin importar cuántos años hayan pasado.",
+        "Porque para mí no son tonterías, ni mucho menos cosas sin importancia. Son pequeños detalles que nos permiten traer un poquito de nostalgia al presente, recordar aquello que alguna vez nos hizo felices y volver a experimentar esa emoción tan bonita de recibir algo que deseábamos mucho. Me parece precioso que podamos compartir estas cosas y que, en medio de nuestras vidas de adultos, también encontremos un espacio para jugar, emocionarnos y disfrutar como esos niños que alguna vez fuimos.",
+        "Por esas y muchas cosas más, me gustaría conocerte por completo, descubrir cada uno de tus gustos, tus pequeñas ilusiones y todas esas cosas que te hacen feliz, incluso aquellas que quizá no siempre te animas a contarme. Quiero tener la oportunidad de engreírte, sorprenderte y acompañarte en cada una de esas pequeñas cosas que hacen que tus ojitos brillen de emoción. Porque conocerte también significa aprender a querer cada una de tus versiones, a la Vivi de hoy, a la que fuiste de pequeña y a todas las que todavía están por venir.",
+        "Por hoy y siempre, quiero tratarte como la reina que eres y que mereces ser, recordarte que tus gustos y tus ilusiones tienen un lugar muy especial en mi corazón y que nunca tendrás que dejar de emocionarte por las pequeñas cosas. Me hace feliz poder compartir esta vida contigo y descubrir que, a tu lado, hasta los detalles más sencillos pueden convertirse en recuerdos preciosos.",
+      ],
+      closing: "Con todo el esmero del mundo",
+      signature: "Tu chiquito.",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-20/dia-20.jpg",
+            alt: "Sentada en la cama, con la casaca roja y el control.",
+            width: 955,
+            height: 1273,
+          },
+        ],
+      },
+      {
+        kind: "regalo",
+        giftId: "noche-de-cine-en-casa",
+      },
+    ],
+  };
+}
+
+/** Día 21: las Barbies. El último video es el que no había mostrado. */
+function cartaVeintiuno(letter: string, title: string): Surprise {
+  return {
+    id: "dia-21",
+    day: 21,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi chinita.",
+      paragraphs: [
+        "Sé que así te llama tu familia, pero a mí me hacía mucha ilusión decírtelo alguna vez, y qué mejor que hacerlo en una carta. Este escrito tendrá un tono un poquito más sensible, porque quiero volver a recordar aquel día en el que me contaste sobre la colección de Barbies que tenías cuando eras niña y cómo, con el tiempo, aquellas muñequitas fueron desapareciendo de tu alcance.",
+        "Me acuerdo de la emoción con la que me contabas aquella historia. Bastó escucharte para que naciera en mí la ilusión de ir al mall y comprarte unas cuantas. Recuerdo que, hasta ese momento, a ti todavía te daba muchísima pena recibir regalos de mi parte, así que tenía que ingeniármelas de mil maneras para convencerte de que los aceptaras. Increíbles fueron mis tácticas de convencimiento que, al pasar de las horas, nosotros ya nos encontrábamos en el Real Plaza de Salaverry, recorriendo diferentes tiendas en busca de las Barbies ideales para ti, mi corazón.",
+        "Buscamos de todo, desde las Bratz hasta un juego completo para armar tu pulsera. Y, siendo completamente sincero, yo nunca había buscado una Barbie en mi vida. Tampoco había tenido la oportunidad de adentrarme en ese mundo, porque realmente nunca había tenido un motivo para hacerlo. Pero esta vez era diferente. No había regalado algo así anteriormente y me hacía muchísima ilusión poder darte una pequeña felicidad, de esas que se quedan guardadas en el corazón.",
+        "Recuerdo que teníamos nuestra propia lista de Barbies que nos convenía comprar y, entre ellas, también encontramos una edición especial de RBD que te encantó muchísimo. Aquel día me hizo darme cuenta de varias cosas. La primera, que no somos tan diferentes cuando se trata de encontrar en las cosas materiales una manera de reencontrarnos con nuestro niño interior. La segunda, que genuinamente me nacía regalarte cada Barbie, cada transformación y cada versión diferente que encontráramos en las estanterías. Si hubiera sido posible, te habría comprado todas, porque me hacía feliz verte ilusionada con cada una. Y la tercera, que no importa el regalo, el objeto o cuánto esfuerzo haya detrás, tú siempre encuentras una manera de agradecerlo y valorar el cariño con el que te lo doy.",
+        "Y si me agarras sensible, Vivi, mi amor, yo trabajaría para regalarte una Barbie cada mes hasta que consigamos igualar aquella colección que tuviste cuando eras niña. No sabes cuánto me gustaría poder devolverte, poquito a poquito, todas esas pequeñas alegrías que alguna vez tuviste y que, por alguna razón, ya no están contigo.",
+        "Definitivamente, es increíble conocer en la intimidad aquellas cosas que nos hacen sentir pequeños, que nos devuelven a nuestra infancia y que nos hacen felices sin tener miedo de ser juzgados. Poder compartirlas contigo es algo que valoro muchísimo, porque significa que podemos ser auténticamente nosotros, sin tener que esconder aquellas partes de nuestra historia que nos hacen sentir vulnerables.",
+        "Y eso es algo muy importante en nuestra relación. Para mí, nunca dejarás de ser mi niña, aquella a la que quiero consentir siempre que pueda, a la que quiero cuidar y a la que deseo ver feliz. No porque crea que no puedes con las cosas por tu cuenta, sino porque me nace acompañarte, hacerte sentir querida y recordarte que no tienes que cargar con todo tú sola.",
+        "Sé que en la vida habrá días buenos y también días malos, momentos en los que todo nos salga bien y otros en los que tengamos que sentarnos a resolver las cosas con paciencia. Pero algo que me encanta de ti es que, cuando se trata de nosotros, siempre encuentro esa disposición de querer solucionar las cosas y seguir construyendo juntos.",
+        "Eres demasiado inteligente, mi amor. Cuando te digo de broma que mereces los dos títulos, es porque sinceramente lo pienso. Tus conocimientos, tu capacidad y la manera en la que te desenvuelves me sorprenden muchísimo. Estás realmente preparada para tantas cosas que, a veces, me quedo admirándote sin que te des cuenta. Me declaro oficialmente tu mayor fan y admirador. Incluso podría fundar tu club de fans, donde seríamos tres integrantes: yo, Misky y Samy. Y estoy convencido de que ambos gatitos también estarían encantados de tener una mamá tan maravillosa.",
+        "Volviendo a aquel día de las Barbies, recuerdo que llegamos volando a tu casita para abrirlas y grabar uno de nuestros primeros intentos de convertirnos en Youtubers o Tiktokers, haciendo nuestro propio unboxing. JAJAJAJA. Y, sinceramente, creo que estuvimos a la altura. Te encantaron tus muñequitas y yo era un hombre completamente feliz por habértelas regalado.",
+        "Porque, amor, nunca se trató del precio, sino de las ganas que tenía de darte un ratito de felicidad, de ayudarte a desconectarte temporalmente de aquellos problemas que pasaban por tu cabeza y de regalarte un momento en el que simplemente pudieras disfrutar. Y, de alguna manera, también era algo que necesitaba yo. Verte feliz, compartir esa emoción y disfrutar de aquellas pequeñas cosas contigo me hacía muchísimo bien.",
+        "Estoy viviendo los mejores meses de mi vida y no tengo ni una sola duda de ello. Porque cuando te digo que eres el amor de mi vida, realmente eres ese amor que me da vida. Eres esa persona con la que las cosas más sencillas adquieren un significado especial y con la que puedo encontrar felicidad en momentos que, antes de conocerte, probablemente habrían pasado desapercibidos.",
+        "Ese mismo día también cocinamos juntos por primera vez e hicimos un fettuccine al Alfredo que, hasta el día de hoy, sigue siendo el mejor fettuccine que he probado en mi vida. Y siendo completamente objetivo, claro está. JAJAJAJA.",
+        "Todo se sentía como magia. Preparar cositas, estar en tu cocina ayudándote y compartir aquel momento contigo me resultaba tan natural que parecía algo que ya había vivido en una vida pasada. No sé cómo explicarlo, pero estar ahí, haciendo algo tan cotidiano contigo, me hacía sentir demasiado bien. Fue uno de esos momentos en los que me di cuenta de que me gustaría cocinarte todas las veces que pueda, siempre que tú quieras, y seguir creando recuerdos a partir de cosas tan sencillas como preparar nuestra comida.",
+        "Ese mismo día también nos comimos un maki grandazo, un maki dragón, que a mi gusto fue demasiado invasivo. Meterme semejante cantidad de sushi a la boca no fue precisamente mi experiencia culinaria favorita. JAJAJAJA. Pero, en fin, lo importante fue la compañía, las anécdotas y todo lo que nos llevamos de aquel momento. Porque, al final, hasta las comidas que no me gustan tanto terminan convirtiéndose en recuerdos bonitos cuando las comparto contigo.",
+        "Y creo que eso es lo más lindo de todo esto. Cuando te regalo una Barbie, no solo eres feliz tú por traer al presente un ratito a la Vivi chiquita, sino que también me veo reflejado en ti. Puedo reconocer en tu emoción aquella felicidad que yo mismo sentía de niño cuando recibía algo que me hacía muchísima ilusión.",
+        "Es como si, de alguna manera, pudiéramos compartir nuestras infancias desde el presente. Tú me muestras aquellas cosas que te hacían feliz y yo encuentro en ellas una parte de mí. Por eso me gustan tanto estos regalos, porque no son solamente muñequitas o carritos, sino pequeñas formas de conocernos mejor y de entender qué cosas nos hicieron ser quienes somos hoy.",
+        "Así como cuando me regalaste mis Hot Wheels para el día de los Hot Wheels, que hasta ahora amo muchísimo y tengo separados de todos los demás porque son demasiado especiales para mí. Aquel regalo también significó muchísimo, porque no solo me diste unos carritos, sino que me hiciste sentir nuevamente aquella ilusión de cuando era pequeño.",
+        "Y sé que ese día fui el peor hombre del mundo y terminé hiriendo tus sentimientos. Sé que con el tiempo lo hemos superado y que te pedí las disculpas correspondientes, pero hay un video que nunca te mostré porque no quería que aquello terminara convirtiéndose en una bola de nieve cada vez más grande. Preferí guardarlo y no alimentar algo que ya nos había hecho sentir mal.",
+        "Pero quiero que sepas que, más allá de ese momento, tus regalos son demasiado especiales para mí. Los guardo con mucho cariño porque vienen de ti, porque sé el esfuerzo y la ilusión que hay detrás y porque me recuerdan que también tengo a alguien que quiere consentirme, que se preocupa por mis pequeñas alegrías y que encuentra en mi niño interior una parte de mí que merece ser querida.",
+        "Y para cerrar este sobre quiero decirte algo desde el fondo de mi corazón: nunca dejaré de regalarte tus Barbies mientras sigan haciéndote feliz. Quiero que juntos podamos superar aquella colección que tuviste de niña y que, poquito a poquito, podamos llenar nuevamente ese espacio con muñequitas, recuerdos y momentos que sean nuestros.",
+        "Te prometo que seguiré buscando esas Barbies que te ilusionan, que escucharé con atención cada historia que me cuentes sobre ellas y que siempre encontraré una manera de hacerte sonreír cuando vea algo que me recuerde a ti.",
+        "Porque, mi chinita, no importa cuántos años pasen, siempre habrá una parte de ti que merecerá volver a sentirse pequeña, ilusionada y feliz.",
+        "Y yo quiero ser esa persona que te acompañe en cada una de esas pequeñas felicidades.",
+      ],
+      closing: "Te amo muchísimo, mi Vivi. ❤️",
+      signature: "Sebitas",
+    },
+    extras: [
+      { kind: "video", video: { path: "dia-21/dia-21-video-1.mp4", aspectRatio: 3 / 4 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-2.mp4", aspectRatio: 9 / 16 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-3.mp4", aspectRatio: 9 / 16 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-4.mp4", aspectRatio: 9 / 16 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-5.mp4", aspectRatio: 3 / 4 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-6.mp4", aspectRatio: 3 / 4 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-7.mp4", aspectRatio: 3 / 4 } },
+      { kind: "video", video: { path: "dia-21/dia-21-video-8.mp4", aspectRatio: 16 / 9 } },
+      { kind: "regalo", giftId: "blondie-y-brownie-mariate" },
+    ],
+  };
+}
+
+/** Día 22: ASUUUU, Cajamarca y la suerte de tenerla. */
+function cartaVeintidos(letter: string, title: string): Surprise {
+  return {
+    id: "dia-22",
+    day: 22,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi corazoncito.",
+      paragraphs: [
+        "ASUUUUUUUUUU, CLARUUUUUUUU. ¿Cómo es posible que modismos como esos se hayan vuelto tan perfectos e ideales para nuestro día a día? Los integro tanto en mi vida que terminan convirtiéndose en pequeñas expresiones mágicas, y es imposible no acordarme de Cajamarca cada vez que los digo. Pero, sobre todo, es imposible no acordarme de ti, porque son esas pequeñas cosas tuyas las que hacen que tu esencia se quede conmigo incluso cuando no estás cerquita.",
+        "Hay muchísimas cosas que admiro de ti, mi amor, y una de ellas es tu firmeza, esa seguridad tan bonita que tienes para decir las cosas, defender tus ideas y desenvolverte en la vida. Estás preparadísima para afrontar lo que venga, eres demasiado inteligente, creativa, despierta y hábil. De verdad, tienes una capacidad increíble para resolver las cosas por ti misma. Eres autodidacta, curiosa y capaz de aprender sin necesidad de que alguien tenga que estar detrás de ti explicándote cada paso. ASUUUU, qué mujer tan admirable. Es una suerte enorme tenerte y poder conocer de cerca a una persona con tantas cualidades como tú.",
+        "Y es que tienes una personalidad que hace que sea demasiado fácil quererte. Eres tan linda conmigo que me siento amado en todos los lenguajes posibles, y eso me hace sentir tan, pero tan amado. Nunca antes me había sentido así, ni tampoco había amado tan profundamente a alguien. Tienes esa manera tan especial de hacerme sentir querido, de transmitirme ternura y de demostrarme que el amor también puede sentirse en las pequeñas cosas del día a día.",
+        "Pero, por supuesto, no puedo dejar de hablar de tu personalidad tan chistosa. JAJAJAJAJA. Tienes unas ocurrencias acompañadas de unos gestos que me hacen reír demasiado. Tengo que admitir, imbatiblemente, que eres la persona con los chistes más chistosos y que más me hace reír hasta no poder más. Me encanta esa chispa que tienes, esa espontaneidad y esa manera tan tuya de convertir cualquier momento en algo divertido. Nunca pierdas esa esencia, mi amor, porque es una de las tantas cosas que te hacen tan especial.",
+        "También me encanta lo inteligente que eres en absolutamente todo. Cuando jugamos, cuando tomas decisiones, cuando analizas las cosas o cuando me cuentas tus ideas, siempre termino admirando esa capacidad que tienes para pensar y desenvolverte. Y me encanta que me consultes las cosas, porque me hace sentir que mi opinión tiene un lugarcito en tu vida, aunque tú seas perfectamente capaz de resolverlo todo por tu cuenta. Eres esa persona cuya opinión también necesito escuchar cuando tengo algo importante en mente, porque confío muchísimo en tu criterio.",
+        "Y ASUUUU, qué bonita voz tienes, mi amor. Me encanta cuando me hablas tiernamente, cuando me cuentas tus cosas y cuando simplemente te escucho hablar. Tu voz es tan melodiosa, linda, preciosa y perfecta que podría escucharla toda la vida, en esta y en todas las vidas que existan. De verdad, si yo hubiera sido ciego, me habría enamorado únicamente de tu voz, porque tiene una dulzura que me atraparía incluso sin haber podido contemplar toda la belleza que también tienes por fuera.",
+        "Me encanta cuando me dices «CLARUUUUUU» con los ojitos bien abiertos, afirmando lo que dices y dándole ese énfasis tan tuyo. JAJAJAJA. Es que de verdad me haces acordar inmediatamente a ti, mi amor. Hay expresiones que terminan siendo tan tuyas que basta escucharlas una sola vez para que aparezcas en mi mente, y esa es definitivamente una de ellas.",
+        "Y qué bonita es también tu manera de narrar las cosas. Eres tan, pero tan nítida al contar una historia que es imposible no quedarse pegado a tu relato. Me encanta escucharte conectar palabra con palabra, desarrollar una idea y luego darme un ejemplo para que pueda entenderlo todo perfectamente. Si pudiera, te pediría que narraras todas y cada una de nuestras historias y las tuviera grabadas en un MP3, para que cada vez que quisiera retroceder un momentito en el tiempo pudiera escucharlas directamente de la protagonista de esta linda historia. ASUUUU, qué privilegio sería poder volver a escuchar cada anécdota en tu voz.",
+        "Y hablando de tu voz, me encanta cuando me dices «amor», porque es tan único que venga de ti. Escuchar esa palabra pronunciada por tu vocecita tiene algo que me derrite completamente. Y cuando me dices «amor, amor, amor» porque quieres que te haga caso en algo, JAJAJAJA, me da una ternura enorme. Pero cuando le aumentas un artículo y me dices «mi amor», definitivamente me dan ganas de bajarte el mundo entero, con todo y estrellas, constelaciones, multiversos y cualquier cosa que exista en él. Porque qué bonito es que una palabra tan sencilla pueda sentirse tan especial cuando viene de alguien como tú.",
+        "Nunca dejes de ser tan tierna, tan linda y tan chistosa conmigo, mi amor. Porque esas pequeñas cosas tuyas son como el carbón, la energía y el impulso de este corazoncito. Siempre conserva esa ternura que te caracteriza, porque eres un amor de persona, alguien demasiado fácil de querer. Para mí fue muy fácil enamorarme de ti, porque confié ciegamente en tu persona. Y, para que te hagas una idea, me quité el chaleco antibalas en pleno Callao. JAJAJAJAJA. Mira que eso ya es decir bastante. Pero es que contigo encontré esa tranquilidad de poder confiar, de sentirme querido y de saber que estoy junto a una persona maravillosa.",
+        "Y, por supuesto, no puedo dejar de mencionar Cajamarca. Me encanta su comida, su día a día, sus tiendas, sus calles, su arquitectura y hasta sus noches. Me gusta muchísimo conocer ese lugar que forma parte de ti, descubrir sus rinconcitos y disfrutar de todo lo que tiene para ofrecerme. Pero, siendo completamente sincero, nada de eso tendría el mismo sentido sin mi Vivi, porque eres tú quien le da alegría a todos esos escenarios. Sin ti, muchas de esas cosas simplemente no tendrían la misma vida para mí. Y es que Vivi le da vida a Cajamarca.",
+        "También he aprendido muchísimo de ti, especialmente de tu manera de ver a los animalitos de la calle. Tu sensibilidad, tu consideración y esa forma tan bonita que tienes de mirar a los seres que muchas veces pasan desapercibidos me han enseñado a ser más humano. Y eso es algo que admiro muchísimo de ti, porque no solo eres una persona inteligente, hábil y preparada para la vida, sino también alguien con un corazón precioso.",
+        "ASUUUUUU, mi amor, qué suerte la mía de tenerte. Qué suerte la de poder conocer todas estas facetas tuyas, de escuchar tus ocurrencias, de admirar tu inteligencia, de enamorarme de tu voz y de descubrir cada día nuevas razones para quererte.",
+        "Eres una mujer increíble, mi Vivi, y espero que nunca dejes de reconocerlo.",
+      ],
+      closing: "Te amo eternamente, ahora y siempre. ❤️",
+      signature: "Tu empleado favorito y único.",
+    },
+    extras: [
+      { kind: "video", video: { path: "dia-22/dia-22-video.mp4", aspectRatio: 464 / 832 } },
+      { kind: "regalo", giftId: "noche-de-makis-iro" },
+    ],
+  };
+}
+
+/** Día 23: por qué me enamoré de ti. */
+function cartaVeintitres(letter: string, title: string): Surprise {
+  return {
+    id: "dia-23",
+    day: 23,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Hola, mi cielito.",
+      paragraphs: [
+        "¿Alguna vez te has puesto a pensar por qué nos suceden ciertas cosas? ¿Por qué nos gusta tanto una canción, por qué encontramos fascinante algo que para los demás puede resultar insignificante o por qué, entre tantas personas en el mundo, terminamos sintiendo algo tan especial por alguien? Siempre me ha parecido curiosa esa necesidad que tenemos de encontrarle una explicación a todo, de buscar respuestas a las preguntas que se nos ocurren y de intentar comprender aquello que nos sorprende. Y hoy quiero hacerme una de esas preguntas que, aunque parece sencilla, tiene una respuesta que me resulta muchísimo más bonita de lo que imaginaba: ¿por qué me enamoré de ti?",
+        "Si lo pienso detenidamente, creo que todo comenzó mucho antes de que fuéramos pareja. Desde que te conocí, siempre tuvimos una química preciosa. Las miradas, los chistes, las ganas de hacerte reír y esa confianza que nos permitía disfrutar tanto de nuestra compañía. Era increíble que bastaran unos cuantos minutos para que termináramos riéndonos de cualquier tontería, haciendo bromas o disfrutando de esos pequeños momentos que, sin darnos cuenta, nos iban acercando cada vez más. Quizá por mi parte había un poquito de pena, pero nunca había sido tan atrevido como para encararte y decirte que quería algo contigo. Y es que, ¿cómo iba a desperdiciar una conexión tan bonita? No podía ser posible que, teniendo tanta química, nos quedáramos simplemente con las ganas de descubrir qué podía pasar entre nosotros.",
+        "Y si hay un recuerdo que me ayuda a entenderlo, definitivamente es aquel 3 de enero de 2026. Bailábamos cumbia, pop, reggaetón y tantas otras canciones, pero aquella noche había algo diferente en mí. Cuando bailaba contigo sentía que estaba con mi pareja de baile ideal, que no podía sentirme mejor y que no había nadie con quien hubiera disfrutado tanto de ese momento. Y no era solamente por lo bien que bailábamos juntos, sino también por lo linda que eras, por esa forma tan única, divertida y disfrutable que tenías de hacerlo. Era imposible no sentir algo especial. Y entonces llegó aquel beso que llevaba tanto tiempo queriendo darte, ese beso que no podía seguir guardándome, aunque las voces en mi cabeza me recordaran que, si lo hacía, quizá nuestra amistad nunca volvería a ser la misma. Pero ¿sabes qué? A veces hay cosas que uno simplemente necesita descubrir, y yo necesitaba descubrir qué podía significar tenerte de una manera todavía más bonita en mi vida.",
+        "Aunque, si me preguntas por qué me enamoré de ti, no creo que pueda responderte solamente con un beso, una canción o una noche. Porque también me enamoré de tus pequeños detalles, de tu sencillez, de tu inteligencia, de tu creatividad, de tu humanidad, de tus ocurrencias, de tus gestos y de esos chistes que me hacen disfrutar tanto de ti. Me enamoré de lo fácil que era hacer planes contigo, de esa predisposición que tenías para disfrutar las cosas que yo amaba con todo mi corazón y de lo bonito que era descubrir que también podíamos construir momentos preciosos a partir de cosas muy sencillas.",
+        "Y, Dios mío, me enamoré de lo bien que me escuchas. Nunca me había sentido tan escuchado como contigo. Recuerdo que alguna vez me comentaste que podías olvidarte de ciertas cosas, pero conmigo parecía que siempre recordabas esos pequeños detalles que te contaba. Y fue precisamente eso lo que me hizo sentir que podía hablarte de cualquier cosa, compartir mis gustos, mis ocurrencias y hasta las cosas más insignificantes de mi día, porque sabía que, de alguna manera, iban a encontrar un lugarcito en ti. ¿Te acuerdas de las veces que te hablaba de Dragon Ball? ¡Dios mío, Vivi! Tú dame algo de Dragon Ball y yo te regalo el mundo entero. Y cuando llegó San Valentín y me regalaste aquella lámpara de Dragon Ball junto con su llaverito, no sabes lo que significó para mí. Fue uno de esos momentos en los que pensé que, definitivamente, iba a sentirme escuchado a tu lado. Que mis pequeñas cosas también importaban, que podía ser yo mismo contigo y que había encontrado a alguien que prestaba atención incluso a esas partes de mí que quizás nadie más consideraba tan importantes.",
+        "Y es que, mientras más intentaba encontrar razones para amarte, más razones aparecían. Tu madurez, tu manera de tomar decisiones, esa firmeza que admiro muchísimo, lo preparada que estás para la vida y esa capacidad tan increíble que tienes para resolver las cosas. Con el tiempo, mi amor por ti fue transformándose. Pasó de aquellas ilusiones preciosas que sentía al comienzo a convertirse en inspiración, admiración y en unas ganas enormes de construir algo lindo contigo. Me has hecho cambiar para mejor, me has enseñado a comunicarme, a expresar las cosas que me incomodan, a conversar sobre ellas y a encontrar juntos una manera de superarlas. Y eso es algo que jamás voy a dejar de valorar, porque no solamente me siento amado contigo, sino que también siento que puedo crecer a tu lado, aprender de ti y convertirme en una mejor versión de mí mismo.",
+        "Quizá por eso fue tan bonito decirte «te amo» aquel 1 de mayo en Cajamarca. Porque no era una palabra que hubiera aparecido de la nada ni algo que dijera simplemente porque tú me lo decías. Era algo que llevaba dentro, algo que nacía de mi corazón y que inevitablemente tenía que compartir contigo. Y no pudo haber un momento más lindo para hacerlo, porque todo el amor que habíamos construido ya estaba ahí, esperando salir de nosotros. Me hace muy feliz recordar que, a tan solo dos meses de nuestra relación, ya nos decíamos esas palabras con tanta sinceridad. A veces pienso que hay sentimientos que llegan tan naturalmente que uno no necesita prepararse para decirlos, simplemente los siente y sabe que debe hacerlo.",
+        "Y ahora que me hago esta pregunta, creo que entiendo un poquito mejor lo que me sucede contigo. Me enamoré de tu sencillez, de lo lindo que amas, de lo bello que me tratas, de la química que tenemos, de lo bien que me siento a tu lado y de todas esas pequeñas cosas que hacen que compartir la vida contigo sea tan bonito. Pero también me enamoré de algo que no sé si pueda explicar del todo. Porque, aunque puedo admirar tu inteligencia, respetar tu manera de ser, disfrutar de tus ocurrencias y encontrar miles de motivos para amarte, hay una parte de este sentimiento que simplemente no necesita una explicación. A veces el amor no necesita que le encontremos una respuesta, porque lo sentimos tan profundamente que intentar explicarlo termina siendo insuficiente.",
+        "Y quizá ese sea el motivo por el que siempre voy a encontrar nuevas razones para enamorarme de ti. Porque hoy puedo escribir diez, mañana cien y pasado mañana mil, pero estoy seguro de que nunca terminaré de descubrir todo lo que me hace amarte. Y aunque hoy quise hacerme esta pregunta y tratar de encontrar una respuesta, sospecho que, por muchas razones que encuentre, siempre habrá algo de ti que simplemente me haga sentir que eres tú.",
+        "Te amo muchísimo, mi amor. Y hoy quiero compartir contigo diez de esas razones por las que me enamoré de ti, aunque estoy seguro de que, cuando termine de contártelas, ya estaré encontrando otras diez más.",
+      ],
+      closing: "Con todo mi amor",
+      signature: "Siempre tuyo",
+    },
+    extras: [
+      { kind: "video", video: { path: "dia-23/dia-23-video.mp4", aspectRatio: 16 / 9 } },
+      { kind: "regalo", giftId: "libro-de-los-porques" },
+    ],
+  };
+}
+
+/** Día 24: las ocurrencias, guardado desde la plataforma. */
+function cartaVeinticuatro(letter: string, title: string): Surprise {
+  return {
+    id: "dia-24",
+    day: 24,
+    type: "carta",
+    title,
+    hint: letter,
+    subtitle: "Contenido provisional",
+    placeholder: true,
+    content: {
+      greeting: "Mi Vivi,",
+      paragraphs: [
+        "Hoy, en vísperas de Navidad, quiero escribirte sobre algo que me encanta de nosotros y que espero que nunca perdamos: nuestras ocurrencias, nuestras bromas y esa facilidad que tenemos para terminar riéndonos de cualquier tontería. Aunque debo admitir que, en esta relación, hay alguien que se aprovecha bastante de su supuesta superioridad para molestar al otro. Y sí, hablo de ti, señorita San Isidro, que parece que por vivir donde vives tienes todo el derecho de burlarte de un humilde vecino de La Victoria. A veces pienso que perfectamente podríamos ser Joel Gonzales y Fernanda de las Casas, JAJAJAJA.",
+        "Pero, ¿sabes qué? Me encanta que seas así conmigo. Me encanta que me molestes, que te burles de mí y que yo pueda fingir que estoy indignadísimo por tus comentarios, cuando en realidad estoy disfrutando muchísimo de tener a una persona tan chistosa a mi lado. Me gusta que tengamos esos jueguitos en los que uno molesta al otro, que a veces nos hagamos los enojados y que siempre terminemos encontrando una forma cariñosa de volver a estar bien. Porque si algo disfruto muchísimo es cuando vienes a deseno jarme con tus besitos, tus caricias y tus abrazos. No sé cómo explicarte lo bonito que se siente pasar de fingir que estoy molesto contigo a terminar entre tus brazos, sintiéndome tan cómodo y tan feliz de estar ahí.",
+        "Y hablando de tus abrazos, estoy esperando con muchísimas ansias que llegue el invierno para que podamos dormirnos una tarde entera, abrazaditos, sin ninguna preocupación, disfrutando de ese frío que nos invite a quedarnos juntitos. Quiero que tu perfume se quede pegado a mi piel, que pueda sentirte cerquita y que, por más que intente quitármelo, no haya nada en el mundo que consiga borrar ese olor tan bonito que me recuerda a ti. Qué lindo sería pasar una tarde así, molestándonos un ratito, riéndonos de cualquier cosa y después quedándonos dormidos entre abrazos.",
+        "También me hace mucha gracia pensar en cómo ha ido creciendo nuestra confianza. Desde aquellas bromas que hacíamos al principio hasta las que ahora podemos permitirnos, como cuando fuimos a Cajamarca y nos daba vergüenza que el otro escuchara lo que hacíamos en el baño, así que terminábamos pidiéndonos que nos pongamos los audífonos. JAJAJAJA. Me parece demasiado gracioso que hayamos llegado a tener esa clase de confianza y que incluso podamos reírnos de cosas tan absurdas. Creo que es bonito ver cómo, poco a poco, hemos ido encontrando más formas de divertirnos juntos, de conocernos y de sentirnos cómodos siendo nosotros mismos.",
+        "Y es que, para mí, lo más bonito no es solamente que podamos reírnos cuando estamos felices, sino que también podamos encontrar momentos de risa cuando las cosas no van tan bien. Me encanta tener a una persona tan graciosa en mi vida, alguien que puede hacerme reír incluso cuando parece que no hay forma de conseguirlo. Qué bonito es tener a alguien con quien compartir tantas tonterías, alguien que no necesita hacer nada extraordinario para regalarme un momento feliz. Y me gustaría que nunca sintieras que tienes que dejar de ser así, que tienes que dejar de hacer bromas o de encontrarle el lado divertido a las cosas porque hemos crecido o porque la vida se ha vuelto más seria. A mí me encanta esa faceta tuya, y espero que siempre tengas la libertad de ser tan chistosa, espontánea y ocurrente como te nazca ser.",
+        "Hoy, que es 24 de diciembre, también me hace mucha ilusión pensar en las Navidades que podríamos compartir en el futuro. Entendemos que la Navidad tiene algo de especial porque nos permite volver a ser niños, revivir esa emoción que sentíamos cuando esperábamos los regalos y disfrutar de toda esa magia que envuelve estas fechas. Pero también sabemos que los regalos son solo una parte de ella, porque lo verdaderamente bonito es compartir esos momentos inolvidables con las personas que queremos. Y me alegra muchísimo imaginar que algún día estaremos organizando nuestra propia Navidad, poniéndonos de acuerdo sobre qué prepararemos para la cena, qué decoraciones pondremos, qué árbol escogeremos y cómo haremos para que nuestra casita se sienta llena de toda esa magia navideña. Me imagino a Misky y Samy por ahí, probablemente haciendo de las suyas y arruinando alguna decoración, mientras nosotros intentamos que todo salga bonito. Sería realmente muy lindo tener esas Navidades contigo.",
+        "Y sabes, cuando pienso en nosotros dentro de diez o veinte años, me gustaría que muchas cosas hubieran cambiado, que hayamos vivido muchísimas experiencias y que tengamos nuevas historias que contar, pero que nuestro sentido del humor siga intacto. Que tú sigas encontrando maneras de molestarme, que yo siga cayendo en tus bromas, que te sigas riendo de mis tonterías y que nunca nos falten esos jueguitos en los que terminamos fingiendo estar enojados para después reencontrarnos con besitos y abrazos. Me daría mucha pena que algún día perdiéramos esa esencia, que dejáramos de reírnos de nuestros propios chistes o que mis ocurrencias dejaran de darte gracia. Porque me encanta que seas tú quien se ría de mis tonterías, y espero que siempre encuentres en mí a alguien dispuesto a seguirte el juego.",
+        "Ojalá pasen los años, lleguen muchas Navidades y cambien tantas cosas en nuestras vidas, pero que nunca llegue un día en el que deje de reírme de tus ocurrencias, tú de mis tonterías y ambos sigamos encontrando en nuestras bromas una forma más de querernos.",
+      ],
+      closing: "Te amo muchísimo, mi Vivi. Feliz Navidad. ❤️",
+      signature: "Tu único amor",
+    },
+    extras: [
+      {
+        kind: "regalo",
+        note: "Nuestro arbolito de navidad. 🎄",
+        giftId: "arbol-navidad",
+      },
+    ],
+  };
+}
+
+/** Día 25: la primera Navidad juntos. */
+function cartaVeinticinco(letter: string, title: string): Surprise {
+  return {
+    id: "dia-25",
+    day: 25,
+    type: "carta",
+    title,
+    hint: letter,
+    placeholder: false,
+    content: {
+      greeting: "Mi amorcito,",
+      paragraphs: [
+        "¡Feliz Navidad! ❤️",
+        "¿Sabes? Siempre he pensado en la Navidad como un día muy esperado, una fecha en la que tocaba preparar la cena, reunirnos, pasarla bonito y disfrutar de todas esas pequeñas cosas que hacen que diciembre sea tan especial. Pero este año ha pasado algo curioso, porque siento que la Navidad se ha convertido en algo mucho más grande para mí. Ahora tengo a una personita especial con quien compartirla, a quien puedo darle un presente, con quien puedo hacer planes navideños y, sobre todo, a quien puedo hacer feliz aprovechando toda la magia que envuelve estas fechas.",
+        "Y no sabes cuánto me emociona eso.",
+        "Tengo tantas ganas de hacer feliz a mi Vivi chiquita, de rodearnos de Navidad, de planear nuestras cositas y de disfrutar juntos cada pequeña tradición. Todavía nos queda pendiente nuestra chocolatada con panetón, que tendrá que esperar a que pase tu cumpleaños para no arruinarnos el conteo de calorías JAJAJA. Pero ya llegará ese momento en el que podamos sentarnos a disfrutar de nuestra chocolatada y nuestro panetoncito como dos niños felices.",
+        "Y hablando de niños, quiero contarte un poquito de cómo era mi Navidad.",
+        "Cuando era pequeño, la pasaba con mi abuela y todos mis primos. Me entretenía jugando con chispitas mariposas porque a los cohetecillos les tenía muchísimo miedo JAJAJA. Y cuando llegaba la noche, nos poníamos a jugar fútbol durante horas, hasta que nuestra ropa de estreno terminaba hecha tierra. Era increíble que llegáramos a la hora de Navidad todos sudados, con las caritas llenas de tierra y probablemente sin haber dejado de jugar ni un solo minuto. Pero así éramos felices, con nuestra pelota, nuestros primos y todas esas ocurrencias que hacían que la noche fuera inolvidable.",
+        "Ahora quiero que tú también me cuentes cómo era tu Navidad de pequeña. Sé que me comentaste que recibías muchos regalos, pero me gustaría que me refresques la memoria, que me cuentes qué te emocionaba, qué esperabas de esas fechas y qué cosas recuerdas con más cariño. Quiero conocer otra vez a esa Vivi chiquita que esperaba la Navidad con tanta ilusión y, de alguna manera, poder vivir un poquito de esa magia contigo.",
+        "Porque ahora me toca imaginar nuestras propias navidades.",
+        "Me imagino cocinando contigo, discutiendo sobre quién tiene la razón al poner ciertos ingredientes y tratando de no estorbar demasiado en la cocina. Yo seguramente estaría habilitándote todas las cosas, tratando de ser útil y preguntándote cada dos minutos si necesitas algo, porque no quiero que me mandes a sentarme a un rincón mientras haces todo tú sola JAJAJA. Al final, lo que más me gustaría es que seamos un equipo, que podamos preparar nuestra cena y reírnos de todas las tonterías que seguramente ocurrirán en el proceso.",
+        "Después buscaríamos unas buenas películas navideñas para ver mientras esperamos que el reloj marque las doce. Y, por supuesto, tendríamos que vigilar a nuestros gatitos, que probablemente estarían destruyendo el árbol, jugando con los adornos o intentando comerse alguna cosa que no deberían. Nuestra Navidad tendría que incluirlos, porque ya sabemos que en esa casa no seremos solamente dos los que quieran protagonismo.",
+        "También me gustaría inventar una tradición que sea exclusivamente nuestra: comer Inca Kola con panetón.",
+        "Y es que esto me recuerda a mi papá, que siempre me contaba que su abuelita llegaba en Navidad con eso porque no sabía cocinar y le daba flojera preparar algo para sus cuchomil hijos JAJAJA. Así que sus navidades eran básicamente eso, cena de Inca Kola con panetón. Y no sé, me parece tan bonito que una historia familiar tan graciosa pueda convertirse en una tradición que algún día compartamos nosotros.",
+        "Y quién sabe, quizás algún día estemos comiendo nuestro panetón con Inca Kola y tengamos a Misky y Samy por ahí, mirándonos con sus caritas de «¿y nosotros qué?». JAJAJA. Me hace mucha ilusión imaginar nuestras navidades con ellos, hablándoles como siempre, contándoles nuestras cosas y haciéndolos parte de todos esos momentos bonitos que compartiremos. Seguro que terminaremos más pendientes de lo que hacen los gatitos que de la película que estamos viendo.",
+        "Por cierto, el regalo de Navidad de hoy es un secreto. Hasta el cupón que te toca es una incógnita. Por ahora solo puedo decirte que es tu regalo de Navidad y que espero que te haga mucha ilusión. Aunque debo confesarte que conseguir algunos de tus regalos ha sido toda una aventura.",
+        "¿Recuerdas que te conté que había ido al centro por segunda vez? Bueno, la verdadera razón no fueron las bolsas, sino que había ido a comprar una sorpresa para ti. La primera vez tardé tanto en decidir cuál escoger que cuando regresé, la tienda ya había cerrado y me quedé con la elección en el aire. Como estaba en una oferta buenísima, decidí regresar al día siguiente a toda costa.",
+        "Y cuando por fin llegué, ¡SOLO HABÍA STOCK DE UN PRODUCTO!",
+        "La tienda parecía tenerlo registrado, pero nadie lo encontraba. La vendedora me decía que no había, que no estaba en tienda, y yo ya estaba empezando a pensar que el producto se había ido de vacaciones a Namekusein. En eso apareció una administradora, o quién sabe quién sería, porque tenía una superioridad jerárquica que se notaba a kilómetros, y le dijo: «¿QUÉ COSA? ¿CÓMO QUE NO HAY? AHORITA MISMO TE PONES A BUSCAR».",
+        "Y no pasaron ni diez minutos cuando, por arte de magia, por arte de Houdini, apareció.",
+        "La chica me dijo: «Uff, la última».",
+        "Y yo tenía una sonrisa de oreja a oreja porque sabía que era el producto que más querías. Lo compré inmediatamente y, mientras lo hacía, en mi mente te decía que eras el amor de mi vida y que te amaba muchísimo. Obviamente, todo en mi mente, porque esperaba que de alguna manera telepática pudieras sentirlo JAJAJA.",
+        "Así que sí, esa fue la extraña razón por la que regresé al centro de Lima por segunda vez. Me metí a esa galería en cuyo sótano no cabía ni una alma más, esperé, busqué, insistí y terminé consiguiendo algo que quería darte.",
+        "Y volvería mil veces más por alguna cosa que a ti te guste.",
+        "Pero sabes qué, mi amor, hay algo que me hace todavía más ilusión que imaginar nuestras futuras navidades.",
+        "Me gustaría que cada Navidad tuviera una progresión. Que cada año estemos un poquito más cerca de nuestros sueños, que vayamos cumpliendo nuestras metas y que, conforme avancemos en nuestra relación, también avancemos en nuestras vidas. Que cada Navidad podamos mirar hacia atrás y decir: «Mira todo lo que hemos conseguido desde aquella primera Navidad».",
+        "Me gusta verte feliz, me gusta verte progresar y me encanta ver a la chica en la que te estás convirtiendo. A día de hoy veo a una Vivi muy empoderada, muy segura de sí misma, muy tranquila y muy feliz. Y cuando pienso en aquella chica que conocí en enero de 2026 y la comparo con la que tengo hoy frente a mí, me da muchísima alegría ver todo lo que has crecido, todo lo que has conseguido y todo lo que todavía te espera.",
+        "Ojalá cada Navidad nos encuentre con nuevos motivos para celebrar, con nuevos sueños cumplidos, con nuevas historias que contar y con nuevas tradiciones que inventar. Que nunca nos falten las ganas de hacer cosas juntos, de reírnos, de sorprendernos y de seguir construyendo algo bonito.",
+        "Y si algún día nuestra Navidad termina con una cena desastrosa, un árbol destruido por los gatos, una película que ninguno terminó de ver y una chocolatada que nos hizo olvidar por completo las calorías, espero que podamos decir que fue una Navidad maravillosa.",
+        "Porque esta es nuestra primera Navidad, mi amorcito, y me hace muchísima ilusión que sea apenas el comienzo de todas las que nos esperan.",
+      ],
+      closing: "Te amo ahora y siempre.",
+      signature: "¡Feliz Navidad, mi amorcito! ❤️🎄",
+    },
+    extras: [
+      {
+        kind: "fotos",
+        photos: [
+          {
+            path: "dia-25/dia-25-foto-1.jpg",
+            alt: "Los dos sonriendo frente a un árbol de Navidad iluminado.",
+            width: 1280,
+            height: 960,
+          },
+          {
+            path: "dia-25/dia-25-foto-2.jpg",
+            alt: "Selfie de los dos, con el árbol de Navidad detrás.",
+            width: 960,
+            height: 1280,
+          },
+          {
+            path: "dia-25/dia-25-foto-3.jpg",
+            alt: "De pie, con gorra roja, sosteniendo un dibujo de árboles de Navidad que dice Miranda Arana.",
+            width: 960,
+            height: 1280,
+          },
+        ],
+      },
+      { kind: "video", video: { path: "dia-25/dia-25-video.mp4", aspectRatio: 16 / 9 } },
+      { kind: "regalo", giftId: "regalo-navidad-secreto" },
     ],
   };
 }

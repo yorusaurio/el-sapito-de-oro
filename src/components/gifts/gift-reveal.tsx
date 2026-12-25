@@ -115,8 +115,8 @@ export function GiftReveal({ code, alreadyClaimed, initiallyOpen = false, childr
               opening ? "translate-y-3 scale-95 opacity-90" : ""
             }`}
           >
-            <span className="absolute inset-y-0 left-1/2 w-5 -translate-x-1/2 bg-gradient-to-b from-frambuesa to-vino" />
-            <span className="absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 bg-gradient-to-r from-transparent via-frambuesa to-transparent opacity-90" />
+            <span data-liston className="absolute inset-y-0 left-1/2 w-5 -translate-x-1/2 bg-gradient-to-b from-frambuesa to-vino" />
+            <span data-liston className="absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 bg-gradient-to-r from-transparent via-frambuesa to-transparent opacity-90" />
           </span>
 
           <span
@@ -128,9 +128,9 @@ export function GiftReveal({ code, alreadyClaimed, initiallyOpen = false, childr
               transform: opening ? "translateY(-2.5rem) rotateX(-78deg)" : undefined,
             }}
           >
-            <span className="absolute inset-y-0 left-1/2 w-5 -translate-x-1/2 bg-vino/50" />
-            <span className="absolute -top-3 left-1/2 size-7 -translate-x-1/2 rounded-full bg-gradient-to-br from-marfil to-niebla shadow-[0_4px_10px_-4px_rgb(80_1_21/0.55)] ring-1 ring-niebla/80" />
-            <span className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-frambuesa" />
+            <span data-liston className="absolute inset-y-0 left-1/2 w-5 -translate-x-1/2 bg-vino/50" />
+            <span data-liston className="absolute -top-3 left-1/2 size-7 -translate-x-1/2 rounded-full bg-gradient-to-br from-marfil to-niebla shadow-[0_4px_10px_-4px_rgb(80_1_21/0.55)] ring-1 ring-niebla/80" />
+            <span data-liston className="absolute -top-1 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-frambuesa" />
           </span>
 
           <span

@@ -16,7 +16,7 @@ describe("páginas de una carta larga", () => {
   it("solo hojea la carta que no cabe en una hoja", () => {
     for (const surprise of SURPRISES) {
       if (surprise.type !== "carta") continue;
-      expect(letterReadsAsBook(surprise.content)).toBe(surprise.day === 10);
+      expect(letterReadsAsBook(surprise.content)).toBe(surprise.day === 10 || surprise.day === 21);
     }
   });
 

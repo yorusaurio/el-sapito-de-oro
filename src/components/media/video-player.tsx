@@ -11,11 +11,13 @@ interface VideoPlayerProps {
   poster: string | null;
   aspectRatio: number;
   captions: { src: string; label: string; lang: string } | null;
+  /** Si hay varios videos, solo el último abre el cupón. */
+  unlocksGift?: boolean;
 }
 
 type IOSVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-export function VideoPlayer({ src, poster, aspectRatio, captions }: VideoPlayerProps) {
+export function VideoPlayer({ src, poster, aspectRatio, captions, unlocksGift = true }: VideoPlayerProps) {
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<IOSVideo>(null);
   const { markWatched } = useVideoGate();
@@ -71,7 +73,7 @@ export function VideoPlayer({ src, poster, aspectRatio, captions }: VideoPlayerP
         onPause={() => setPlaying(false)}
         onEnded={() => {
           setPlaying(false);
-          markWatched();
+          if (unlocksGift) markWatched();
         }}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
